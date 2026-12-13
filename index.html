@@ -6,15 +6,16 @@
   <title>AgroNexo · Portafolio Digital OVTT · Grupo 8 (FIEE - UNMSM)</title>
   <style>
     :root {
-      --bg-page: #f4f7fb;
+      --bg-page: #f3f7fc;
       --bg-card: #ffffff;
-      --bg-soft: #eef2f8;
-      --text-main: #182230;
-      --text-muted: #55657d;
-      --primary: #154c79;     /* Azul marino académico */
-      --primary-2: #1e7898;   /* Azul teal */
-      --accent: #0f766e;      /* Verde azulado suave */
-      --border: #d9e2ec;
+      --bg-soft: #eef4fa;
+      --text-main: #16202a;
+      --text-muted: #52637a;
+      --primary: #0f4c81;     /* Azul cobalto académico */
+      --primary-2: #0ea5a4;   /* Teal moderno */
+      --accent: #d97706;      /* Ámbar cálido */
+      --border: #dce6f2;
+      --shadow: 0 8px 24px rgba(15, 76, 129, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,52 +28,78 @@
       min-height: 100vh;
     }
 
+    /* Hero visual */
     header {
-      background: linear-gradient(135deg, #0f3557 0%, #1d6fa5 100%);
+      background: linear-gradient(125deg, #0b3960 0%, #126996 55%, #0e8a88 100%);
       color: #ffffff;
-      padding: 2.75rem 1.5rem 2.25rem;
+      padding: 2.8rem 1.5rem 2.3rem;
       text-align: center;
-      border-bottom: 4px solid #67c5e3;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
     }
 
     .badge {
       display: inline-block;
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 0.3rem 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.32rem 0.9rem;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.9rem;
+      backdrop-filter: blur(4px);
     }
 
     header h1 {
-      font-size: clamp(1.6rem, 3.4vw, 2.35rem);
+      font-size: clamp(1.65rem, 3.5vw, 2.45rem);
       font-weight: 800;
-      max-width: 920px;
-      margin: 0 auto 0.65rem;
-      line-height: 1.25;
+      margin-bottom: 0.65rem;
+      line-height: 1.22;
     }
 
     header p.subtitle {
+      font-size: 1rem;
+      color: #e6f6f8;
       max-width: 780px;
-      margin: 0 auto;
-      font-size: 0.98rem;
-      color: #e6f2fa;
+      margin: 0 auto 1.35rem;
     }
 
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 0.35rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Navegacion */
     .nav-wrap {
       position: sticky;
       top: 0;
       z-index: 100;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
 
     nav {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0.65rem 1rem;
       display: flex;
@@ -86,57 +113,52 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       padding: 0.55rem 1rem;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.2s ease;
     }
 
     .nav-btn:hover {
-      background: #dce7f5;
-      border-color: #9fb8d6;
+      background: #dcebf7;
+      border-color: #9dc2e0;
       color: var(--primary);
+      transform: translateY(-1px);
     }
 
     .nav-btn.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
       color: #ffffff;
-      border-color: var(--primary);
-      box-shadow: 0 3px 10px rgba(21, 76, 121, 0.22);
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(15, 76, 129, 0.22);
     }
 
     main {
-      max-width: 1120px;
-      margin: 1.85rem auto 3.5rem;
+      max-width: 1140px;
+      margin: 1.9rem auto 3.5rem;
       padding: 0 1.25rem;
     }
 
-    .panel {
-      display: none;
-    }
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeUp 0.24s ease; }
 
-    .panel.active {
-      display: block;
-      animation: fadeIn 0.2s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.6rem;
-      margin-bottom: 1.4rem;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      border-radius: 16px;
+      padding: 1.65rem;
+      margin-bottom: 1.45rem;
+      box-shadow: var(--shadow);
     }
 
     .card h2 {
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       color: var(--primary);
       margin-bottom: 0.9rem;
       padding-bottom: 0.45rem;
@@ -145,21 +167,27 @@
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
       gap: 1rem;
       margin-top: 1rem;
     }
 
     .stat {
-      background: var(--bg-soft);
+      background: linear-gradient(180deg, #ffffff 0%, #f4f9fd 100%);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--primary-2);
-      border-radius: 10px;
-      padding: 1.05rem;
+      border-top: 4px solid var(--primary-2);
+      border-radius: 12px;
+      padding: 1.1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stat:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(15, 76, 129, 0.08);
     }
 
     .stat .num {
-      font-size: 1.45rem;
+      font-size: 1.48rem;
       font-weight: 800;
       color: var(--primary);
     }
@@ -170,6 +198,22 @@
       margin-top: 0.25rem;
     }
 
+    .diagram-box {
+      background: #f8fbfe;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* Buscador y tarjetas semanales */
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -182,17 +226,17 @@
     .search-input {
       flex: 1 1 260px;
       background: #ffffff;
-      border: 1px solid #b8c7d9;
+      border: 1px solid #b9cde2;
       color: var(--text-main);
-      padding: 0.62rem 0.9rem;
-      border-radius: 8px;
+      padding: 0.65rem 0.95rem;
+      border-radius: 9px;
       font-size: 0.92rem;
     }
 
     .search-input:focus {
       outline: none;
       border-color: var(--primary-2);
-      box-shadow: 0 0 0 3px rgba(30, 120, 152, 0.14);
+      box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.16);
     }
 
     .filter-group {
@@ -205,17 +249,18 @@
       background: var(--bg-soft);
       color: var(--text-main);
       border: 1px solid var(--border);
-      padding: 0.45rem 0.8rem;
+      padding: 0.46rem 0.82rem;
       border-radius: 8px;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .filter-btn.active, .filter-btn:hover {
-      background: var(--primary-2);
+      background: var(--primary);
       color: #ffffff;
-      border-color: var(--primary-2);
+      border-color: var(--primary);
     }
 
     .week-grid {
@@ -225,14 +270,21 @@
     }
 
     .week-card {
-      background: #fafcff;
+      background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.1rem;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.7rem;
+      gap: 0.75rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .week-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 76, 129, 0.08);
     }
 
     .week-top {
@@ -245,19 +297,19 @@
     .week-badge {
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 0.22rem 0.6rem;
+      padding: 0.24rem 0.62rem;
       border-radius: 6px;
-      background: #dbeafe;
-      color: #1e40af;
+      background: #e0effa;
+      color: var(--primary);
     }
 
     .phase-tag {
-      font-size: 0.74rem;
-      font-weight: 600;
+      font-size: 0.73rem;
+      font-weight: 700;
       padding: 0.2rem 0.55rem;
       border-radius: 6px;
-      background: #e0f2fe;
-      color: #0369a1;
+      background: #e6f7f6;
+      color: #0f766e;
     }
 
     .week-title {
@@ -280,12 +332,13 @@
     .mini-link {
       font-size: 0.82rem;
       text-decoration: none;
-      padding: 0.36rem 0.68rem;
+      padding: 0.38rem 0.7rem;
       border-radius: 7px;
       font-weight: 600;
-      background: #eef4fb;
+      background: #edf4fc;
       color: var(--primary);
-      border: 1px solid #c5d5e8;
+      border: 1px solid #c6daee;
+      transition: all 0.15s ease;
     }
 
     .mini-link:hover {
@@ -294,19 +347,23 @@
       border-color: var(--primary);
     }
 
-    .mini-link.disabled {
-      opacity: 0.6;
-      color: var(--text-muted);
-      background: #f1f5f9;
-      border-color: #e2e8f0;
-      cursor: default;
+    .mini-link.pdf-ready {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
     }
 
+    .mini-link.pdf-ready:hover {
+      background: #047857;
+      color: #ffffff;
+    }
+
+    /* Simulador */
     .sim-box {
       background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.2rem;
+      padding: 1.25rem;
       margin-top: 0.9rem;
     }
 
@@ -327,18 +384,18 @@
     .sim-results {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.8rem;
+      gap: 0.85rem;
     }
 
     .sim-item {
       background: #ffffff;
-      padding: 0.85rem;
-      border-radius: 9px;
+      padding: 0.9rem;
+      border-radius: 10px;
       border: 1px solid var(--border);
     }
 
     .sim-item .k { font-size: 0.78rem; color: var(--text-muted); }
-    .sim-item .v { font-size: 1.15rem; font-weight: 800; margin-top: 0.2rem; color: var(--text-main); }
+    .sim-item .v { font-size: 1.15rem; font-weight: 800; margin-top: 0.2rem; }
 
     table {
       width: 100%;
@@ -368,13 +425,13 @@
       color: #ffffff;
       font-weight: 700;
       padding: 0.72rem 1.2rem;
-      border-radius: 8px;
+      border-radius: 9px;
       border: none;
       cursor: pointer;
       font-size: 0.9rem;
     }
 
-    .btn-primary:hover { background: #0f3557; }
+    .btn-primary:hover { background: #0a365c; }
 
     .btn-secondary {
       display: inline-flex;
@@ -384,21 +441,21 @@
       color: var(--primary);
       font-weight: 600;
       padding: 0.68rem 1.1rem;
-      border-radius: 8px;
-      border: 1px solid #b8c7d9;
+      border-radius: 9px;
+      border: 1px solid #b9cde2;
       cursor: pointer;
       font-size: 0.88rem;
     }
 
-    .btn-secondary:hover { background: #dce7f5; }
+    .btn-secondary:hover { background: #dcebf7; }
 
     .note-box {
       background: #f0f9ff;
-      border-left: 4px solid #0284c7;
-      padding: 0.85rem 1.05rem;
+      border-left: 4px solid var(--primary-2);
+      padding: 0.9rem 1.1rem;
       border-radius: 8px;
       font-size: 0.88rem;
-      color: #1e3a5f;
+      color: #16324f;
       margin-top: 1rem;
     }
 
@@ -415,17 +472,25 @@
 <body>
 
 <header>
-  <div class="badge">FIEE – UNMSM · Servicios e Innovación en Telecomunicaciones (183S2268)</div>
-  <h1>AgroNexo: Modelo Híbrido de Conectividad para Pampa Grande</h1>
-  <p class="subtitle">Portafolio Digital del Observatorio de Vigilancia Tecnológica y Prospectiva (OVTT) · Grupo 8 · Chongoyape, Lambayeque · Diciembre 2026</p>
+  <div class="hero-inner">
+    <div class="badge">FIEE – UNMSM · Servicios e Innovación en Telecomunicaciones (183S2268)</div>
+    <h1>AgroNexo: Modelo Híbrido de Conectividad para Pampa Grande</h1>
+    <p class="subtitle">Portafolio Digital interactivo del Observatorio de Vigilancia Tecnológica y Prospectiva (OVTT) · Grupo 8 · Chongoyape, Lambayeque · Diciembre 2026</p>
+    <div class="hero-pills">
+      <span class="hero-pill">5G FWA (3,5 GHz)</span>
+      <span class="hero-pill">Fibra GPON Selectiva</span>
+      <span class="hero-pill">Satélite LEO + Direct to Cell</span>
+      <span class="hero-pill">Nodo Edge + SDN</span>
+    </div>
+  </div>
 </header>
 
 <div class="nav-wrap">
   <nav id="mainNav">
     <button type="button" class="nav-btn active" data-panel="inicio">Inicio y Equipo</button>
     <button type="button" class="nav-btn" data-panel="semanas">Semanas OVTT (1–14)</button>
-    <button type="button" class="nav-btn" data-panel="proyecto">Modelo AgroNexo y Simulador</button>
-    <button type="button" class="nav-btn" data-panel="documentos">Informe Final y PDFs</button>
+    <button type="button" class="nav-btn" data-panel="proyecto">Arquitectura y Simulador</button>
+    <button type="button" class="nav-btn" data-panel="documentos">Informe Final (S15)</button>
     <button type="button" class="nav-btn" data-panel="ia">Uso de IA (Human+AI)</button>
   </nav>
 </div>
@@ -435,7 +500,7 @@
   <section id="inicio" class="panel active">
     <div class="card">
       <h2>Resumen del Portafolio Digital</h2>
-      <p>Este espacio reúne los productos de vigilancia tecnológica (norma <strong>UNE 166006</strong>), el análisis en capas causales (CLA), los escenarios prospectivos al 2030 y la evaluación de prefactibilidad de <strong>AgroNexo</strong>, un modelo híbrido de conectividad para <strong>Pampa Grande (Chongoyape, Lambayeque)</strong>.</p>
+      <p>Este portafolio reúne los productos de vigilancia tecnológica (norma <strong>UNE 166006</strong>), el análisis en capas causales (CLA), los escenarios prospectivos al 2030 y la evaluación de prefactibilidad de <strong>AgroNexo</strong>, un modelo híbrido de conectividad para <strong>Pampa Grande (Chongoyape, Lambayeque)</strong>.</p>
 
       <div class="stats-grid">
         <div class="stat">
@@ -451,9 +516,42 @@
           <div class="desc">54 toneladas de CO₂e evitadas al año frente a una red 100 % LEO</div>
         </div>
         <div class="stat">
-          <div class="num">14 Entregables</div>
-          <div class="desc">Vigilancia semanal, avances 1 y 2, y modelo económico en soles</div>
+          <div class="num">15 Entregables</div>
+          <div class="desc">14 PDFs semanales + Informe Final consolidado (Semana 15)</div>
         </div>
+      </div>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 860 190" width="100%" height="auto" role="img" aria-label="Esquema visual del modelo híbrido AgroNexo">
+          <rect x="10" y="20" width="180" height="150" rx="12" fill="#e6f2fc" stroke="#0f4c81" stroke-width="2"/>
+          <text x="100" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f4c81">Núcleos y Escuelas</text>
+          <text x="100" y="75" text-anchor="middle" font-size="11" fill="#16202a">5G FWA (420 hogares)</text>
+          <text x="100" y="95" text-anchor="middle" font-size="11" fill="#16202a">Fibra GPON (105 + 8)</text>
+          <text x="100" y="125" text-anchor="middle" font-size="10" fill="#0f766e" font-weight="bold">Menor TCO y alta velocidad</text>
+
+          <rect x="235" y="20" width="180" height="150" rx="12" fill="#e6f7f6" stroke="#0ea5a4" stroke-width="2"/>
+          <text x="325" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">Chacras Dispersas</text>
+          <text x="325" y="75" text-anchor="middle" font-size="11" fill="#16202a">Satélite LEO (90 kits)</text>
+          <text x="325" y="95" text-anchor="middle" font-size="11" fill="#16202a">Direct to Cell (Alertas)</text>
+          <text x="325" y="125" text-anchor="middle" font-size="10" fill="#0f4c81" font-weight="bold">Sin obra civil en campo</text>
+
+          <rect x="460" y="20" width="180" height="150" rx="12" fill="#fef6e7" stroke="#d97706" stroke-width="2"/>
+          <text x="550" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">Nodo Edge + SDN</text>
+          <text x="550" y="75" text-anchor="middle" font-size="11" fill="#16202a">Caché educativo local</text>
+          <text x="550" y="95" text-anchor="middle" font-size="11" fill="#16202a">Control y tráfico optimizado</text>
+          <text x="550" y="125" text-anchor="middle" font-size="10" fill="#b45309" font-weight="bold">Reduce uso de backhaul</text>
+
+          <rect x="685" y="20" width="165" height="150" rx="12" fill="#eef4fa" stroke="#0f4c81" stroke-width="2"/>
+          <text x="767" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f4c81">Red Regional</text>
+          <text x="767" y="75" text-anchor="middle" font-size="11" fill="#16202a">Fibra Lambayeque</text>
+          <text x="767" y="95" text-anchor="middle" font-size="11" fill="#16202a">Enlace 10 Gbps</text>
+          <text x="767" y="125" text-anchor="middle" font-size="10" fill="#0f766e" font-weight="bold">Articulación Pronatel</text>
+
+          <line x1="190" y1="95" x2="235" y2="95" stroke="#0f4c81" stroke-width="2.5"/>
+          <line x1="415" y1="95" x2="460" y2="95" stroke="#0ea5a4" stroke-width="2.5"/>
+          <line x1="640" y1="95" x2="685" y2="95" stroke="#d97706" stroke-width="2.5"/>
+        </svg>
+        <div class="diagram-caption">Figura ilustrativa de la integración territorial de AgroNexo en Pampa Grande, Chongoyape (Lambayeque).</div>
       </div>
     </div>
 
@@ -483,12 +581,12 @@
   <section id="semanas" class="panel">
     <div class="card">
       <h2>Explorador de Productos OVTT (Semanas 1 a 14)</h2>
-      <p style="color: var(--text-muted); margin-bottom: 1rem;">Filtra por etapa del ciclo o busca por palabra clave (5G, Edge, Zero Trust, TRL, CLA, VAN). Cada tarjeta enlaza al informe final y permite vincular el enlace directo de tu PDF semanal.</p>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">Filtra por etapa o busca por palabra clave. Cada tarjeta enlaza directamente al <strong>PDF semanal en Google Drive</strong> y al <strong>Informe Final (Semana 15)</strong>.</p>
 
       <div class="controls">
         <input type="text" id="searchWeek" class="search-input" placeholder="Buscar producto o tecnología (ej. 5G, Edge, TRL, CLA)...">
         <div class="filter-group" id="filterGroup">
-          <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+          <button type="button" class="filter-btn active" data-filter="all">Todos (14)</button>
           <button type="button" class="filter-btn" data-filter="vigilancia">Vigilancia (S1–S7)</button>
           <button type="button" class="filter-btn" data-filter="prospectiva">Prospectiva y TRL (S8–S12)</button>
           <button type="button" class="filter-btn" data-filter="avances">Avances (S13–S14)</button>
@@ -498,12 +596,12 @@
       <div id="weeksContainer" class="week-grid"></div>
 
       <div class="note-box">
-        <strong>Cómo enlazar tus PDFs semanales:</strong> Si tienes los PDFs en Google Drive (en modo lector), abre el archivo <code>index.html</code> con el Bloc de notas, busca <code>OVTT_ITEMS</code> y pega el enlace de cada PDF dentro de <code>pdfUrl: "..."</code>.
+        <strong>Entregables vinculados:</strong> Los 14 PDFs semanales ya están integrados mediante el botón verde <strong>Abrir PDF ↗</strong>. La Semana 15 corresponde al Informe Final consolidado en la pestaña <em>Informe Final (S15)</em>.
       </div>
     </div>
   </section>
 
-  <!-- MODELO Y SIMULADOR -->
+  <!-- ARQUITECTURA Y SIMULADOR -->
   <section id="proyecto" class="panel">
     <div class="card">
       <h2>Arquitectura Híbrida AgroNexo por Zonas</h2>
@@ -527,8 +625,8 @@
     </div>
 
     <div class="card">
-      <h2>Simulador de Cofinanciamiento Público (CAPEX S/ 1 784 452)</h2>
-      <p style="color: var(--text-muted); font-size: 0.92rem;">Mueve el control para ver el aporte privado del Año 0 y el VAN estimado a 3 años (tasa de descuento 12 %, VP flujos netos = S/ 269 987):</p>
+      <h2>Simulador Interactivo de Cofinanciamiento Público (CAPEX S/ 1 784 452)</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem;">Ajusta el porcentaje de cofinanciamiento público para ver el aporte privado del Año 0 y el VAN estimado a 3 años (tasa de descuento 12 %, VP flujos netos = S/ 269 987):</p>
 
       <div class="sim-box">
         <label for="cofinRange"><strong>Cofinanciamiento público en CAPEX:</strong> <span id="cofinLabel" style="color: var(--primary); font-weight: 800;">85 %</span></label>
@@ -563,10 +661,10 @@
   <!-- DOCUMENTOS Y PDFs -->
   <section id="documentos" class="panel">
     <div class="card">
-      <h2>Informe Final y Acceso a Documentos</h2>
-      <p>Enlace principal del informe final del Grupo 8:</p>
+      <h2>Informe Final (Semana 15) y Acceso a Documentos</h2>
+      <p>Enlace principal del informe final consolidado del Grupo 8:</p>
       <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.1rem 0;">
-        <a class="btn-primary" href="https://docs.google.com/document/d/17SOfQoiUiIiIPqom8A04FE6SiKyHLzyV/edit?usp=sharing" target="_blank" rel="noopener">Abrir Informe Final en Google Docs ↗</a>
+        <a class="btn-primary" href="https://docs.google.com/document/d/17SOfQoiUiIiIPqom8A04FE6SiKyHLzyV/edit?usp=sharing" target="_blank" rel="noopener">Abrir Informe Final (Semana 15) ↗</a>
         <button type="button" class="btn-secondary" id="copyDocBtn">Copiar enlace del informe</button>
       </div>
       <p id="copyMsg" style="font-size: 0.85rem; color: #047857; min-height: 1.2rem;"></p>
@@ -576,7 +674,7 @@
         <li><strong>Capítulo IV:</strong> Hallazgos del OVTT, megatendencias/señales débiles, matriz TRL y matriz de actores.</li>
         <li><strong>Capítulo V:</strong> Análisis en capas causales (CLA), 4 escenarios al 2030 y prospectiva sistémica (clima, geopolítica, ODS).</li>
         <li><strong>Capítulos VI y VII:</strong> Arquitectura por zonas, dimensionamiento (1,68 Gbps FWA / ~2,8 Gbps total), CAPEX/OPEX, VAN/TIR y sostenibilidad.</li>
-        <li><strong>Anexos A–D:</strong> Catálogo OVTT, matrices detalladas, declaración Human+AI y rúbrica de autoevaluación.</li>
+        <li><strong>Anexos A–D:</strong> Catálogo OVTT (Semanas 1–14), matrices detalladas, declaración Human+AI y rúbrica de autoevaluación.</li>
       </ul>
     </div>
   </section>
@@ -614,20 +712,20 @@
   const VP_FLUJOS = 269987;
 
   const OVTT_ITEMS = [
-    { sem: 1, cat: "vigilancia", title: "Vigilancia tecnológica, inteligencia competitiva e innovación", aporte: "Marco conceptual del ciclo de vigilancia (UNE 166006).", pdfUrl: "" },
-    { sem: 2, cat: "vigilancia", title: "Plan de vigilancia: IA en la gestión de redes", aporte: "Dominio de vigilancia y base para AIOps y detección de fallas.", pdfUrl: "" },
-    { sem: 3, cat: "vigilancia", title: "Boletín N.° 1: Arquitectura Zero Trust", aporte: "Seguridad desde el diseño en la red y nodo edge.", pdfUrl: "" },
-    { sem: 4, cat: "vigilancia", title: "Ecosistema peruano para Zero Trust (Matriz de actores)", aporte: "Identificación de MTC, OSIPTEL, Pronatel, GORE y operador 3,5 GHz.", pdfUrl: "" },
-    { sem: 5, cat: "vigilancia", title: "Ficha técnica comparativa 4G / 5G", aporte: "Límites reales de espectro, descarga/latencia y backhaul de fibra.", pdfUrl: "" },
-    { sem: 6, cat: "vigilancia", title: "Banda ancha y alerta tecnológica Wi-Fi 7", aporte: "Rol de FTTH, FWA y satélite en la conectividad fija.", pdfUrl: "" },
-    { sem: 7, cat: "vigilancia", title: "Mapa de estándares, TCO a 5 años y Alerta Direct to Cell", aporte: "Matriz ponderada, TCO, huella CO₂e y sandbox D2C (alerta ÁMBAR).", pdfUrl: "" },
-    { sem: 8, cat: "prospectiva", title: "Caso práctico de conectividad rural", aporte: "Justificación de solución híbrida en territorio mixto.", pdfUrl: "" },
-    { sem: 9, cat: "prospectiva", title: "Roadmap Cloud/Edge 2026–2030", aporte: "Nodo edge regional con caché educativo y SDN.", pdfUrl: "" },
-    { sem: 10, cat: "prospectiva", title: "Boletín N.° 2: Realidad Aumentada / Virtual (RA/RV)", aporte: "Piloto futuro de asistencia remota en planta externa de fibra.", pdfUrl: "" },
-    { sem: 11, cat: "prospectiva", title: "Matriz TRL de IoT e IA (ISO 16290)", aporte: "Monitoreo IoT con MQTT y ruta hacia IA predictiva.", pdfUrl: "" },
-    { sem: 12, cat: "prospectiva", title: "Dashboard de tendencias 6G (IMT-2030)", aporte: "Prioridad de Edge/Cloud e IA nativa para el contexto peruano.", pdfUrl: "" },
-    { sem: 13, cat: "avances", title: "Avance 1: Planteamiento del problema, CLA y oportunidad", aporte: "Pregunta de diseño, 4 capas causales y metáfora de la acequia.", pdfUrl: "" },
-    { sem: 14, cat: "avances", title: "Avance 2: Diseño de la solución y evaluación de viabilidad", aporte: "Dimensionamiento, CAPEX/OPEX, VAN, TIR y sensibilidad.", pdfUrl: "" }
+    { sem: 1, cat: "vigilancia", title: "Vigilancia tecnológica, inteligencia competitiva e innovación", aporte: "Marco conceptual del ciclo de vigilancia (UNE 166006).", pdfUrl: "https://drive.google.com/file/d/1HUB3yU-CmCTH7NghyW_AjXSm4UZ2LKRe/view?usp=drive_link" },
+    { sem: 2, cat: "vigilancia", title: "Plan de vigilancia: IA en la gestión de redes", aporte: "Dominio de vigilancia y base para AIOps y detección de fallas.", pdfUrl: "https://drive.google.com/file/d/1Lh67G-ThkBqCDa6g5L-o84S2fKSla2qn/view?usp=drive_link" },
+    { sem: 3, cat: "vigilancia", title: "Boletín N.° 1: Arquitectura Zero Trust", aporte: "Seguridad desde el diseño en la red y nodo edge.", pdfUrl: "https://drive.google.com/file/d/1AIQ3GmkwMq0uAEp9zLhPDKLsUGo4cy1C/view?usp=drive_link" },
+    { sem: 4, cat: "vigilancia", title: "Ecosistema peruano para Zero Trust (Matriz de actores)", aporte: "Identificación de MTC, OSIPTEL, Pronatel, GORE y operador 3,5 GHz.", pdfUrl: "https://drive.google.com/file/d/1KDbyn--aNBj7l7IB5dW5WKc-ohQd7_7K/view?usp=drive_link" },
+    { sem: 5, cat: "vigilancia", title: "Ficha técnica comparativa 4G / 5G", aporte: "Límites reales de espectro, descarga/latencia y backhaul de fibra.", pdfUrl: "https://drive.google.com/file/d/1G2R1ePNRa99GZhnwZ_UT4tfqi8TZ0HqY/view?usp=drive_link" },
+    { sem: 6, cat: "vigilancia", title: "Banda ancha y alerta tecnológica Wi-Fi 7", aporte: "Rol de FTTH, FWA y satélite en la conectividad fija.", pdfUrl: "https://drive.google.com/file/d/1blr7xndweQPX98-SrV9aiyMI_C19O9s8/view?usp=drive_link" },
+    { sem: 7, cat: "vigilancia", title: "Mapa de estándares, TCO a 5 años y Alerta Direct to Cell", aporte: "Matriz ponderada, TCO, huella CO₂e y sandbox D2C (alerta ÁMBAR).", pdfUrl: "https://drive.google.com/file/d/1r6RFeM7KVMpHJeTYHt68fd2-xDX6fGvA/view?usp=drive_link" },
+    { sem: 8, cat: "prospectiva", title: "Caso práctico de conectividad rural", aporte: "Justificación de solución híbrida en territorio mixto.", pdfUrl: "https://drive.google.com/file/d/1pg5aIRKSawlLw3IRbWsneYS2v-oFXJzn/view?usp=drive_link" },
+    { sem: 9, cat: "prospectiva", title: "Roadmap Cloud/Edge 2026–2030", aporte: "Nodo edge regional con caché educativo y SDN.", pdfUrl: "https://drive.google.com/file/d/18VqyEQy3Ykp-N2VlnYpMGK6XoAcgHske/view?usp=drive_link" },
+    { sem: 10, cat: "prospectiva", title: "Boletín N.° 2: Realidad Aumentada / Virtual (RA/RV)", aporte: "Piloto futuro de asistencia remota en planta externa de fibra.", pdfUrl: "https://drive.google.com/file/d/1BISoOOWHTDLSNsqJTzWd4ZaEZPQx2SCs/view?usp=drive_link" },
+    { sem: 11, cat: "prospectiva", title: "Matriz TRL de IoT e IA (ISO 16290)", aporte: "Monitoreo IoT con MQTT y ruta hacia IA predictiva.", pdfUrl: "https://drive.google.com/file/d/1E-xKQKiSbb7_usFhLiPMp6kJAXWvT8bP/view?usp=drive_link" },
+    { sem: 12, cat: "prospectiva", title: "Dashboard de tendencias 6G (IMT-2030)", aporte: "Prioridad de Edge/Cloud e IA nativa para el contexto peruano.", pdfUrl: "https://drive.google.com/file/d/1NjNGKJ4uRKSiinRt9-sa7K087aX3ditw/view?usp=drive_link" },
+    { sem: 13, cat: "avances", title: "Avance 1: Planteamiento del problema, CLA y oportunidad", aporte: "Pregunta de diseño, 4 capas causales y metáfora de la acequia.", pdfUrl: "https://drive.google.com/file/d/1AafYwIdnL_g3Et922ggdlBuz55DnwiYG/view?usp=drive_link" },
+    { sem: 14, cat: "avances", title: "Avance 2: Diseño de la solución y evaluación de viabilidad", aporte: "Dimensionamiento, CAPEX/OPEX, VAN, TIR y sensibilidad.", pdfUrl: "https://drive.google.com/file/d/1pvbMBXKmR125x8PTgd3O20SQMAd9_-_-/view?usp=drive_link" }
   ];
 
   let currentFilter = "all";
@@ -684,15 +782,12 @@
             <span class="week-badge">Semana ${item.sem}</span>
             <span class="phase-tag">${item.cat.toUpperCase()}</span>
           </div>
-          <div class="week-title" style="margin-top: 0.5rem;">${item.title}</div>
-          <div class="week-aporte" style="margin-top: 0.3rem;">${item.aporte}</div>
+          <div class="week-title" style="margin-top: 0.55rem;">${item.title}</div>
+          <div class="week-aporte" style="margin-top: 0.35rem;">${item.aporte}</div>
         </div>
         <div class="week-actions">
-          <a class="mini-link" href="${DOC_URL}" target="_blank" rel="noopener">Ver en Informe ↗</a>
-          ${item.pdfUrl
-            ? `<a class="mini-link" href="${item.pdfUrl}" target="_blank" rel="noopener">Abrir PDF ↗</a>`
-            : `<span class="mini-link disabled">PDF pendiente de link</span>`
-          }
+          <a class="mini-link pdf-ready" href="${item.pdfUrl}" target="_blank" rel="noopener">Abrir PDF ↗</a>
+          <a class="mini-link" href="${DOC_URL}" target="_blank" rel="noopener">Informe S15 ↗</a>
         </div>
       </div>
     `).join("");
