@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroNexo · Portafolio Digital OVTT · Grupo 8 (FIEE - UNMSM)</title>
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f8;
+      --text-main: #182230;
+      --text-muted: #55657d;
+      --primary: #154c79;     /* Azul marino académico */
+      --primary-2: #1e7898;   /* Azul teal */
+      --accent: #0f766e;      /* Verde azulado suave */
+      --border: #d9e2ec;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f3557 0%, #1d6fa5 100%);
+      color: #ffffff;
+      padding: 2.75rem 1.5rem 2.25rem;
+      text-align: center;
+      border-bottom: 4px solid #67c5e3;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 3.4vw, 2.35rem);
+      font-weight: 800;
+      max-width: 920px;
+      margin: 0 auto 0.65rem;
+      line-height: 1.25;
+    }
+
+    header p.subtitle {
+      max-width: 780px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+      color: #e6f2fa;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      background: #dce7f5;
+      border-color: #9fb8d6;
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(21, 76, 121, 0.22);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 1.85rem auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--bg-soft);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .stat {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary-2);
+      border-radius: 10px;
+      padding: 1.05rem;
+    }
+
+    .stat .num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat .desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      background: #ffffff;
+      border: 1px solid #b8c7d9;
+      color: var(--text-main);
+      padding: 0.62rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary-2);
+      box-shadow: 0 0 0 3px rgba(30, 120, 152, 0.14);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary-2);
+      color: #ffffff;
+      border-color: var(--primary-2);
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 1rem;
+    }
+
+    .week-card {
+      background: #fafcff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.7rem;
+    }
+
+    .week-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .week-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .phase-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .week-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .week-aporte {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .week-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .mini-link {
+      font-size: 0.82rem;
+      text-decoration: none;
+      padding: 0.36rem 0.68rem;
+      border-radius: 7px;
+      font-weight: 600;
+      background: #eef4fb;
+      color: var(--primary);
+      border: 1px solid #c5d5e8;
+    }
+
+    .mini-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .mini-link.disabled {
+      opacity: 0.6;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      border-color: #e2e8f0;
+      cursor: default;
+    }
+
+    .sim-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin-top: 0.9rem;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+      margin: 0.75rem 0 1.05rem;
+    }
+
+    input[type="range"] {
+      flex: 1 1 240px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .sim-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .sim-item {
+      background: #ffffff;
+      padding: 0.85rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+
+    .sim-item .k { font-size: 0.78rem; color: var(--text-muted); }
+    .sim-item .v { font-size: 1.15rem; font-weight: 800; margin-top: 0.2rem; color: var(--text-main); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.72rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 0.72rem 1.2rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary:hover { background: #0f3557; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--bg-soft);
+      color: var(--primary);
+      font-weight: 600;
+      padding: 0.68rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid #b8c7d9;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .btn-secondary:hover { background: #dce7f5; }
+
+    .note-box {
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      padding: 0.85rem 1.05rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #1e3a5f;
+      margin-top: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.8rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">FIEE – UNMSM · Servicios e Innovación en Telecomunicaciones (183S2268)</div>
+  <h1>AgroNexo: Modelo Híbrido de Conectividad para Pampa Grande</h1>
+  <p class="subtitle">Portafolio Digital del Observatorio de Vigilancia Tecnológica y Prospectiva (OVTT) · Grupo 8 · Chongoyape, Lambayeque · Diciembre 2026</p>
+</header>
+
+<div class="nav-wrap">
+  <nav id="mainNav">
+    <button type="button" class="nav-btn active" data-panel="inicio">Inicio y Equipo</button>
+    <button type="button" class="nav-btn" data-panel="semanas">Semanas OVTT (1–14)</button>
+    <button type="button" class="nav-btn" data-panel="proyecto">Modelo AgroNexo y Simulador</button>
+    <button type="button" class="nav-btn" data-panel="documentos">Informe Final y PDFs</button>
+    <button type="button" class="nav-btn" data-panel="ia">Uso de IA (Human+AI)</button>
+  </nav>
+</div>
+
+<main>
+  <!-- INICIO -->
+  <section id="inicio" class="panel active">
+    <div class="card">
+      <h2>Resumen del Portafolio Digital</h2>
+      <p>Este espacio reúne los productos de vigilancia tecnológica (norma <strong>UNE 166006</strong>), el análisis en capas causales (CLA), los escenarios prospectivos al 2030 y la evaluación de prefactibilidad de <strong>AgroNexo</strong>, un modelo híbrido de conectividad para <strong>Pampa Grande (Chongoyape, Lambayeque)</strong>.</p>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="num">623 Abonados</div>
+          <div class="desc">615 hogares y 8 locales públicos en menos de 12 meses</div>
+        </div>
+        <div class="stat">
+          <div class="num">85 % Cofinanciamiento</div>
+          <div class="desc">Viabilidad financiera: VAN S/ 2 319, TIR 12,5 % y payback 2,85 años</div>
+        </div>
+        <div class="stat">
+          <div class="num">−66 % CO₂e</div>
+          <div class="desc">54 toneladas de CO₂e evitadas al año frente a una red 100 % LEO</div>
+        </div>
+        <div class="stat">
+          <div class="num">14 Entregables</div>
+          <div class="desc">Vigilancia semanal, avances 1 y 2, y modelo económico en soles</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Integrantes del Grupo 8</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Apellidos y Nombres</th>
+            <th>Código</th>
+            <th>Escuela Profesional</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Bellido Araujo, Alvaro Daniel</td><td>23190302</td><td>Ingeniería de Telecomunicaciones</td></tr>
+          <tr><td>Gonzales Tutaya, Sadith Alessandra</td><td>24190278</td><td>Ingeniería de Telecomunicaciones</td></tr>
+          <tr><td>Lupinta Rebatta, Milagros Karina</td><td>24190280</td><td>Ingeniería de Telecomunicaciones</td></tr>
+          <tr><td>Salinas Zarate, Maricielo Keira</td><td>24190332</td><td>Ingeniería de Telecomunicaciones</td></tr>
+          <tr><td>Sulca Lopez, Linda Alexandra</td><td>24190262</td><td>Ingeniería de Telecomunicaciones</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 0.9rem; color: var(--text-muted); font-size: 0.9rem;"><strong>Docente:</strong> Mg. Jesús O. Villanueva Napurí · Facultad de Ingeniería Electrónica y Eléctrica (UNMSM)</p>
+    </div>
+  </section>
+
+  <!-- SEMANAS OVTT -->
+  <section id="semanas" class="panel">
+    <div class="card">
+      <h2>Explorador de Productos OVTT (Semanas 1 a 14)</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">Filtra por etapa del ciclo o busca por palabra clave (5G, Edge, Zero Trust, TRL, CLA, VAN). Cada tarjeta enlaza al informe final y permite vincular el enlace directo de tu PDF semanal.</p>
+
+      <div class="controls">
+        <input type="text" id="searchWeek" class="search-input" placeholder="Buscar producto o tecnología (ej. 5G, Edge, TRL, CLA)...">
+        <div class="filter-group" id="filterGroup">
+          <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+          <button type="button" class="filter-btn" data-filter="vigilancia">Vigilancia (S1–S7)</button>
+          <button type="button" class="filter-btn" data-filter="prospectiva">Prospectiva y TRL (S8–S12)</button>
+          <button type="button" class="filter-btn" data-filter="avances">Avances (S13–S14)</button>
+        </div>
+      </div>
+
+      <div id="weeksContainer" class="week-grid"></div>
+
+      <div class="note-box">
+        <strong>Cómo enlazar tus PDFs semanales:</strong> Si tienes los PDFs en Google Drive (en modo lector), abre el archivo <code>index.html</code> con el Bloc de notas, busca <code>OVTT_ITEMS</code> y pega el enlace de cada PDF dentro de <code>pdfUrl: "..."</code>.
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELO Y SIMULADOR -->
+  <section id="proyecto" class="panel">
+    <div class="card">
+      <h2>Arquitectura Híbrida AgroNexo por Zonas</h2>
+      <p>En el escenario base (1 500 hogares, 70 % concentrados, cobertura FWA del 80 % y adopción del 50 %), la red atiende a <strong>623 abonados</strong>:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Segmento / Zona</th>
+            <th>Tecnología</th>
+            <th>Abonados / Alcance</th>
+            <th>Rol en AgroNexo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Sectores concentrados</td><td>5G FWA (3,5 GHz)</td><td>420 hogares (2 sitios × 3 sectores)</td><td>Acceso rápido y menor TCO (1,8 Gbps vs 1,68 Gbps hora cargada)</td></tr>
+          <tr><td>Núcleos densos e instituciones</td><td>Fibra GPON selectiva</td><td>105 hogares + 8 locales públicos</td><td>Alta capacidad para escuelas, posta, municipalidad y UGEL</td></tr>
+          <tr><td>Chacras dispersas</td><td>Satélite LEO + Direct to Cell</td><td>90 hogares + respaldo alertas</td><td>Cobertura sin obra civil y mensajería/alertas de emergencia</td></tr>
+          <tr><td>Transporte y control</td><td>Nodo Edge + SDN + Backhaul 10G</td><td>Enlace a Red Regional Lambayeque</td><td>Caché educativo local y reducción del tráfico de transporte</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Simulador de Cofinanciamiento Público (CAPEX S/ 1 784 452)</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem;">Mueve el control para ver el aporte privado del Año 0 y el VAN estimado a 3 años (tasa de descuento 12 %, VP flujos netos = S/ 269 987):</p>
+
+      <div class="sim-box">
+        <label for="cofinRange"><strong>Cofinanciamiento público en CAPEX:</strong> <span id="cofinLabel" style="color: var(--primary); font-weight: 800;">85 %</span></label>
+        <div class="slider-row">
+          <span style="font-size: 0.85rem; color: var(--text-muted);">0 %</span>
+          <input type="range" id="cofinRange" min="0" max="100" step="1" value="85">
+          <span style="font-size: 0.85rem; color: var(--text-muted);">100 %</span>
+        </div>
+
+        <div class="sim-results">
+          <div class="sim-item">
+            <div class="k">Aporte privado (Año 0)</div>
+            <div class="v" id="simCapexPriv">S/ 267 668</div>
+          </div>
+          <div class="sim-item">
+            <div class="k">VP flujos netos (3 años)</div>
+            <div class="v" id="simVp">S/ 269 987</div>
+          </div>
+          <div class="sim-item">
+            <div class="k">VAN estimado (3 años)</div>
+            <div class="v" id="simVan" style="color: #047857;">+S/ 2 319</div>
+          </div>
+          <div class="sim-item">
+            <div class="k">Estado frente al umbral (84,9 %)</div>
+            <div class="v" id="simStatus" style="color: #047857; font-size: 0.98rem;">Viable (≥ 84,9 %)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTOS Y PDFs -->
+  <section id="documentos" class="panel">
+    <div class="card">
+      <h2>Informe Final y Acceso a Documentos</h2>
+      <p>Enlace principal del informe final del Grupo 8:</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.1rem 0;">
+        <a class="btn-primary" href="https://docs.google.com/document/d/17SOfQoiUiIiIPqom8A04FE6SiKyHLzyV/edit?usp=sharing" target="_blank" rel="noopener">Abrir Informe Final en Google Docs ↗</a>
+        <button type="button" class="btn-secondary" id="copyDocBtn">Copiar enlace del informe</button>
+      </div>
+      <p id="copyMsg" style="font-size: 0.85rem; color: #047857; min-height: 1.2rem;"></p>
+
+      <h3 style="color: var(--primary); margin-top: 1rem; margin-bottom: 0.5rem;">Secciones clave del documento</h3>
+      <ul style="margin-left: 1.2rem; color: var(--text-muted);">
+        <li><strong>Capítulo IV:</strong> Hallazgos del OVTT, megatendencias/señales débiles, matriz TRL y matriz de actores.</li>
+        <li><strong>Capítulo V:</strong> Análisis en capas causales (CLA), 4 escenarios al 2030 y prospectiva sistémica (clima, geopolítica, ODS).</li>
+        <li><strong>Capítulos VI y VII:</strong> Arquitectura por zonas, dimensionamiento (1,68 Gbps FWA / ~2,8 Gbps total), CAPEX/OPEX, VAN/TIR y sostenibilidad.</li>
+        <li><strong>Anexos A–D:</strong> Catálogo OVTT, matrices detalladas, declaración Human+AI y rúbrica de autoevaluación.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DECLARACION IA -->
+  <section id="ia" class="panel">
+    <div class="card">
+      <h2>Declaración de Uso de Inteligencia Artificial (Human+AI)</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">Las herramientas de IA se emplearon como apoyo metodológico, con validación humana de fuentes, fórmulas y resultados por parte del equipo.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Herramienta</th>
+            <th>Rol en el proyecto</th>
+            <th>Validación del equipo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Claude (Anthropic)</strong></td><td>Estructuración, redacción, cálculos y scripts Python</td><td>Revisión de fórmulas, flujos y fuentes originales</td></tr>
+          <tr><td><strong>Gemini (Google)</strong></td><td>Búsqueda, contraste normativo y formateo de tablas</td><td>Verificación con INEI, OSIPTEL, MTC y Pronatel</td></tr>
+          <tr><td><strong>NotebookLM (Google)</strong></td><td>Esquemas conceptuales, infografías y recursos visuales</td><td>Revisión técnica y estética de etiquetas y datos</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Portafolio Digital OVTT · Grupo 8 · FIEE – UNMSM · Diciembre 2026
+</footer>
+
+<script>
+  const DOC_URL = "https://docs.google.com/document/d/17SOfQoiUiIiIPqom8A04FE6SiKyHLzyV/edit?usp=sharing";
+  const CAPEX_TOTAL = 1784452;
+  const VP_FLUJOS = 269987;
+
+  const OVTT_ITEMS = [
+    { sem: 1, cat: "vigilancia", title: "Vigilancia tecnológica, inteligencia competitiva e innovación", aporte: "Marco conceptual del ciclo de vigilancia (UNE 166006).", pdfUrl: "" },
+    { sem: 2, cat: "vigilancia", title: "Plan de vigilancia: IA en la gestión de redes", aporte: "Dominio de vigilancia y base para AIOps y detección de fallas.", pdfUrl: "" },
+    { sem: 3, cat: "vigilancia", title: "Boletín N.° 1: Arquitectura Zero Trust", aporte: "Seguridad desde el diseño en la red y nodo edge.", pdfUrl: "" },
+    { sem: 4, cat: "vigilancia", title: "Ecosistema peruano para Zero Trust (Matriz de actores)", aporte: "Identificación de MTC, OSIPTEL, Pronatel, GORE y operador 3,5 GHz.", pdfUrl: "" },
+    { sem: 5, cat: "vigilancia", title: "Ficha técnica comparativa 4G / 5G", aporte: "Límites reales de espectro, descarga/latencia y backhaul de fibra.", pdfUrl: "" },
+    { sem: 6, cat: "vigilancia", title: "Banda ancha y alerta tecnológica Wi-Fi 7", aporte: "Rol de FTTH, FWA y satélite en la conectividad fija.", pdfUrl: "" },
+    { sem: 7, cat: "vigilancia", title: "Mapa de estándares, TCO a 5 años y Alerta Direct to Cell", aporte: "Matriz ponderada, TCO, huella CO₂e y sandbox D2C (alerta ÁMBAR).", pdfUrl: "" },
+    { sem: 8, cat: "prospectiva", title: "Caso práctico de conectividad rural", aporte: "Justificación de solución híbrida en territorio mixto.", pdfUrl: "" },
+    { sem: 9, cat: "prospectiva", title: "Roadmap Cloud/Edge 2026–2030", aporte: "Nodo edge regional con caché educativo y SDN.", pdfUrl: "" },
+    { sem: 10, cat: "prospectiva", title: "Boletín N.° 2: Realidad Aumentada / Virtual (RA/RV)", aporte: "Piloto futuro de asistencia remota en planta externa de fibra.", pdfUrl: "" },
+    { sem: 11, cat: "prospectiva", title: "Matriz TRL de IoT e IA (ISO 16290)", aporte: "Monitoreo IoT con MQTT y ruta hacia IA predictiva.", pdfUrl: "" },
+    { sem: 12, cat: "prospectiva", title: "Dashboard de tendencias 6G (IMT-2030)", aporte: "Prioridad de Edge/Cloud e IA nativa para el contexto peruano.", pdfUrl: "" },
+    { sem: 13, cat: "avances", title: "Avance 1: Planteamiento del problema, CLA y oportunidad", aporte: "Pregunta de diseño, 4 capas causales y metáfora de la acequia.", pdfUrl: "" },
+    { sem: 14, cat: "avances", title: "Avance 2: Diseño de la solución y evaluación de viabilidad", aporte: "Dimensionamiento, CAPEX/OPEX, VAN, TIR y sensibilidad.", pdfUrl: "" }
+  ];
+
+  let currentFilter = "all";
+
+  document.querySelectorAll("#mainNav .nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const panelId = btn.getAttribute("data-panel");
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll("#mainNav .nav-btn").forEach(b => b.classList.remove("active"));
+      const target = document.getElementById(panelId);
+      if (target) target.classList.add("active");
+      btn.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  document.querySelectorAll("#filterGroup .filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentFilter = btn.getAttribute("data-filter");
+      document.querySelectorAll("#filterGroup .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderWeeks();
+    });
+  });
+
+  document.getElementById("searchWeek").addEventListener("input", renderWeeks);
+  document.getElementById("cofinRange").addEventListener("input", updateSim);
+
+  document.getElementById("copyDocBtn").addEventListener("click", () => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(DOC_URL).catch(() => {});
+    }
+    document.getElementById("copyMsg").textContent = "Enlace copiado: " + DOC_URL;
+  });
+
+  function renderWeeks() {
+    const q = (document.getElementById("searchWeek").value || "").toLowerCase().trim();
+    const container = document.getElementById("weeksContainer");
+    const filtered = OVTT_ITEMS.filter(item => {
+      const matchCat = currentFilter === "all" || item.cat === currentFilter;
+      const matchText = !q || item.title.toLowerCase().includes(q) || item.aporte.toLowerCase().includes(q) || ("semana " + item.sem).includes(q);
+      return matchCat && matchText;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<p style="color: var(--text-muted);">No se encontraron productos que coincidan con "${q}".</p>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(item => `
+      <div class="week-card">
+        <div>
+          <div class="week-top">
+            <span class="week-badge">Semana ${item.sem}</span>
+            <span class="phase-tag">${item.cat.toUpperCase()}</span>
+          </div>
+          <div class="week-title" style="margin-top: 0.5rem;">${item.title}</div>
+          <div class="week-aporte" style="margin-top: 0.3rem;">${item.aporte}</div>
+        </div>
+        <div class="week-actions">
+          <a class="mini-link" href="${DOC_URL}" target="_blank" rel="noopener">Ver en Informe ↗</a>
+          ${item.pdfUrl
+            ? `<a class="mini-link" href="${item.pdfUrl}" target="_blank" rel="noopener">Abrir PDF ↗</a>`
+            : `<span class="mini-link disabled">PDF pendiente de link</span>`
+          }
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function formatSol(n) {
+    const sign = n < 0 ? "−" : "+";
+    return sign + "S/ " + Math.abs(Math.round(n)).toLocaleString("es-PE");
+  }
+
+  function updateSim() {
+    const cofin = Number(document.getElementById("cofinRange").value);
+    document.getElementById("cofinLabel").textContent = cofin + " %";
+    const privCapex = CAPEX_TOTAL * (1 - cofin / 100);
+    const van = -privCapex + VP_FLUJOS;
+
+    document.getElementById("simCapexPriv").textContent = "S/ " + Math.round(privCapex).toLocaleString("es-PE");
+    const vanEl = document.getElementById("simVan");
+    vanEl.textContent = formatSol(van);
+    vanEl.style.color = van >= 0 ? "#047857" : "#be123c";
+
+    const stEl = document.getElementById("simStatus");
+    if (van >= 0) {
+      stEl.textContent = "VAN positivo (Viable)";
+      stEl.style.color = "#047857";
+    } else {
+      stEl.textContent = "Debajo del umbral (~84,9 %)";
+      stEl.style.color = "#be123c";
+    }
+  }
+
+  renderWeeks();
+  updateSim();
+</script>
+</body>
+</html>
