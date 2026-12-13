@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AgroNexo · Portafolio Digital OVTT · Grupo 8 (FIEE - UNMSM)</title>
+  <title>AgroNexo · Portafolio OVTT · Grupo 8 (FIEE - UNMSM)</title>
+  <meta name="description" content="Portafolio digital del Observatorio de Vigilancia Tecnológica y Prospectiva (OVTT) del Grupo 8 – FIEE UNMSM. Capstone: AgroNexo, conectividad híbrida para Pampa Grande.">
   <style>
     :root {
       --bg-page: #f3f7fc;
@@ -11,816 +12,1054 @@
       --bg-soft: #eef4fa;
       --text-main: #16202a;
       --text-muted: #52637a;
-      --primary: #0f4c81;     /* Azul cobalto académico */
-      --primary-2: #0ea5a4;   /* Teal moderno */
-      --accent: #d97706;      /* Ámbar cálido */
+      --primary: #0f4c81;
+      --primary-dark: #0b3960;
+      --primary-2: #0ea5a4;
+      --accent: #d97706;
       --border: #dce6f2;
+      --grid: #e8eef5;
+      --good: #047857;
+      --bad: #be123c;
       --shadow: 0 8px 24px rgba(15, 76, 129, 0.06);
+      --shadow-lg: 0 16px 40px rgba(15, 76, 129, 0.12);
+      --u1: #1d6fb8;
+      --u2: #0ea5a4;
+      --u3: #d97706;
+      --u4: #9b6bd6;
+      --nav-h: 64px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-page);
+      background: var(--bg-page);
       color: var(--text-main);
       line-height: 1.6;
-      min-height: 100vh;
     }
+    a { color: var(--primary); }
+    button { font-family: inherit; }
+    :focus-visible { outline: 3px solid rgba(14,165,164,0.5); outline-offset: 2px; border-radius: 6px; }
 
-    /* Hero visual */
-    header {
-      background: linear-gradient(125deg, #0b3960 0%, #126996 55%, #0e8a88 100%);
-      color: #ffffff;
-      padding: 2.8rem 1.5rem 2.3rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
+    .skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 0.5rem 0.9rem; border-radius: 8px; z-index: 300; }
+    .skip:focus { left: 12px; }
+
+    /* ================= NAV ================= */
+    .topbar {
+      position: fixed; inset: 0 0 auto 0; height: var(--nav-h); z-index: 200;
+      display: flex; align-items: center;
+      transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      border-bottom: 1px solid transparent;
     }
-
-    .hero-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 0.32rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 0.9rem;
-      backdrop-filter: blur(4px);
-    }
-
-    header h1 {
-      font-size: clamp(1.65rem, 3.5vw, 2.45rem);
-      font-weight: 800;
-      margin-bottom: 0.65rem;
-      line-height: 1.22;
-    }
-
-    header p.subtitle {
-      font-size: 1rem;
-      color: #e6f6f8;
-      max-width: 780px;
-      margin: 0 auto 1.35rem;
-    }
-
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.55rem;
-    }
-
-    .hero-pill {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 0.35rem 0.8rem;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    /* Navegacion */
-    .nav-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
+    .topbar.scrolled {
+      background: rgba(255,255,255,0.95);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      border-bottom-color: var(--border);
+      box-shadow: 0 2px 12px rgba(15,23,42,0.06);
     }
-
-    nav {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0.65rem 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.45rem;
-    }
-
-    .nav-btn {
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 0.55rem 1rem;
-      border-radius: 9px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .nav-btn:hover {
-      background: #dcebf7;
-      border-color: #9dc2e0;
-      color: var(--primary);
-      transform: translateY(-1px);
-    }
-
-    .nav-btn.active {
+    .topbar-inner { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; display: flex; align-items: center; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: #fff; font-weight: 800; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
-      color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(15, 76, 129, 0.22);
+      color: #fff; font-size: 0.95rem; letter-spacing: 0.02em;
+      box-shadow: 0 4px 12px rgba(14,165,164,0.3);
+    }
+    .brand small { display: block; font-size: 0.7rem; font-weight: 600; opacity: 0.8; line-height: 1.1; }
+    .brand span { line-height: 1.15; }
+    .topbar.scrolled .brand { color: var(--text-main); }
+
+    .nav-links { margin-left: auto; display: flex; gap: 0.2rem; list-style: none; }
+    .nav-links a {
+      display: block; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+      color: rgba(255,255,255,0.88); padding: 0.45rem 0.8rem; border-radius: 8px; transition: all 0.15s ease;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.14); color: #fff; }
+    .topbar.scrolled .nav-links a { color: var(--text-muted); }
+    .topbar.scrolled .nav-links a:hover { background: var(--bg-soft); color: var(--primary); }
+    .topbar.scrolled .nav-links a.active { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
+    .nav-links a.active { background: rgba(255,255,255,0.2); color: #fff; }
+
+    .menu-btn {
+      display: none; margin-left: auto; background: rgba(255,255,255,0.15); color: #fff;
+      border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 0.4rem 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .topbar.scrolled .menu-btn { background: var(--bg-soft); color: var(--primary); border-color: var(--border); }
+
+    .progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 0; background: linear-gradient(90deg, var(--primary-2), var(--primary)); }
+
+    @media (max-width: 860px) {
+      .menu-btn { display: block; }
+      .nav-links {
+        position: absolute; top: var(--nav-h); left: 0.75rem; right: 0.75rem; flex-direction: column;
+        background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 0.5rem;
+        box-shadow: var(--shadow-lg); display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a, .topbar.scrolled .nav-links a { color: var(--text-main); padding: 0.7rem 0.9rem; }
+      .nav-links a.active { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
     }
 
-    main {
-      max-width: 1140px;
-      margin: 1.9rem auto 3.5rem;
-      padding: 0 1.25rem;
+    /* ================= HERO ================= */
+    .hero {
+      position: relative; overflow: hidden; color: #fff;
+      background: linear-gradient(125deg, #0b3960 0%, #126996 55%, #0e8a88 100%);
+      padding: calc(var(--nav-h) + 4.5rem) 1.25rem 5rem;
     }
+    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,0.06); }
+    .hero::before { width: 460px; height: 460px; top: -180px; right: -120px; }
+    .hero::after  { width: 300px; height: 300px; bottom: -150px; left: -80px; }
+    .hero-net { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.22; pointer-events: none; }
+    .hero-inner { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; }
+    @media (max-width: 960px) { .hero-inner { grid-template-columns: 1fr; gap: 2rem; } }
 
-    .panel { display: none; }
-    .panel.active { display: block; animation: fadeUp 0.24s ease; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a7f3f0; margin-bottom: 1rem; }
+    .hero h1 { font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.12; font-weight: 800; margin-bottom: 1.1rem; }
+    .hero h1 em { font-style: italic; color: #a7f3f0; font-weight: 700; }
+    .hero p.lead { font-size: 1.05rem; color: #e6f6f8; max-width: 620px; margin-bottom: 1.6rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.6rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none; font-weight: 700;
+      padding: 0.78rem 1.25rem; border-radius: 10px; font-size: 0.95rem; cursor: pointer; border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.65rem;
-      margin-bottom: 1.45rem;
-      box-shadow: var(--shadow);
-    }
-
-    .card h2 {
-      font-size: 1.32rem;
-      color: var(--primary);
-      margin-bottom: 0.9rem;
-      padding-bottom: 0.45rem;
-      border-bottom: 2px solid var(--bg-soft);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    .stat {
-      background: linear-gradient(180deg, #ffffff 0%, #f4f9fd 100%);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--primary-2);
-      border-radius: 12px;
-      padding: 1.1rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .stat:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 18px rgba(15, 76, 129, 0.08);
-    }
-
-    .stat .num {
-      font-size: 1.48rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .stat .desc {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-    }
-
-    .diagram-box {
-      background: #f8fbfe;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem;
-      margin-top: 1rem;
-      text-align: center;
-    }
-
-    .diagram-caption {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-top: 0.5rem;
-    }
-
-    /* Buscador y tarjetas semanales */
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.15rem;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .search-input {
-      flex: 1 1 260px;
-      background: #ffffff;
-      border: 1px solid #b9cde2;
-      color: var(--text-main);
-      padding: 0.65rem 0.95rem;
-      border-radius: 9px;
-      font-size: 0.92rem;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--primary-2);
-      box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.16);
-    }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .filter-btn {
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 0.46rem 0.82rem;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    .week-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
-      gap: 1rem;
-    }
-
-    .week-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 12px;
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.75rem;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .week-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(15, 76, 129, 0.08);
-    }
-
-    .week-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .week-badge {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.24rem 0.62rem;
-      border-radius: 6px;
-      background: #e0effa;
-      color: var(--primary);
-    }
-
-    .phase-tag {
-      font-size: 0.73rem;
-      font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      background: #e6f7f6;
-      color: #0f766e;
-    }
-
-    .week-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--text-main);
-    }
-
-    .week-aporte {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    .week-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .mini-link {
-      font-size: 0.82rem;
-      text-decoration: none;
-      padding: 0.38rem 0.7rem;
-      border-radius: 7px;
-      font-weight: 600;
-      background: #edf4fc;
-      color: var(--primary);
-      border: 1px solid #c6daee;
-      transition: all 0.15s ease;
-    }
-
-    .mini-link:hover {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    .mini-link.pdf-ready {
-      background: #ecfdf5;
-      color: #047857;
-      border-color: #a7f3d0;
-    }
-
-    .mini-link.pdf-ready:hover {
-      background: #047857;
-      color: #ffffff;
-    }
-
-    /* Simulador */
-    .sim-box {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      margin-top: 0.9rem;
-    }
-
-    .slider-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-      align-items: center;
-      margin: 0.75rem 0 1.05rem;
-    }
-
-    input[type="range"] {
-      flex: 1 1 240px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-
-    .sim-results {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.85rem;
-    }
-
-    .sim-item {
-      background: #ffffff;
-      padding: 0.9rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .sim-item .k { font-size: 0.78rem; color: var(--text-muted); }
-    .sim-item .v { font-size: 1.15rem; font-weight: 800; margin-top: 0.2rem; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 0.75rem;
-      font-size: 0.9rem;
-    }
-
-    th, td {
-      padding: 0.72rem 0.85rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: var(--bg-soft);
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      text-decoration: none;
-      background: var(--primary);
-      color: #ffffff;
-      font-weight: 700;
-      padding: 0.72rem 1.2rem;
-      border-radius: 9px;
-      border: none;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    .btn-primary:hover { background: #0a365c; }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--bg-soft);
-      color: var(--primary);
-      font-weight: 600;
-      padding: 0.68rem 1.1rem;
-      border-radius: 9px;
-      border: 1px solid #b9cde2;
-      cursor: pointer;
-      font-size: 0.88rem;
-    }
-
+    .btn:hover { transform: translateY(-2px); }
+    .btn-light { background: #fff; color: var(--primary); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+    .btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.4); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.18); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); box-shadow: 0 8px 18px rgba(15,76,129,0.25); }
+    .btn-secondary { background: var(--bg-soft); color: var(--primary); border-color: #b9cde2; }
     .btn-secondary:hover { background: #dcebf7; }
 
-    .note-box {
-      background: #f0f9ff;
-      border-left: 4px solid var(--primary-2);
-      padding: 0.9rem 1.1rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      color: #16324f;
-      margin-top: 1rem;
-    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tag { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); padding: 0.28rem 0.7rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
 
-    footer {
-      text-align: center;
-      padding: 1.8rem 1rem;
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      border-top: 1px solid var(--border);
-      background: #ffffff;
+    .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+    .hero-stat {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); border-radius: 16px;
+      padding: 1.2rem; backdrop-filter: blur(6px); transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .hero-stat:hover { transform: translateY(-3px); background: rgba(255,255,255,0.16); }
+    .hero-stat .n { font-size: 2.1rem; font-weight: 800; line-height: 1.1; }
+    .hero-stat .l { font-size: 0.84rem; color: #d7eef3; margin-top: 0.25rem; }
+
+    .scroll-cue { position: absolute; bottom: 1.2rem; left: 50%; transform: translateX(-50%); z-index: 2; color: rgba(255,255,255,0.75); font-size: 0.78rem; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+    .scroll-cue i { width: 2px; height: 22px; background: rgba(255,255,255,0.6); border-radius: 2px; animation: cue 1.6s ease-in-out infinite; }
+    @keyframes cue { 0%,100% { transform: translateY(0); opacity: 0.4; } 50% { transform: translateY(6px); opacity: 1; } }
+
+    /* ================= SECCIONES ================= */
+    section.block { padding: 5rem 1.25rem; }
+    section.block.alt { background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+    .sec-kicker { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--primary-2); }
+    .sec-kicker b { color: var(--primary); }
+    .sec-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: var(--text-main); line-height: 1.2; margin-top: 0.3rem; }
+    .sec-desc { color: var(--text-muted); max-width: 640px; margin-top: 0.4rem; }
+
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; box-shadow: var(--shadow); }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.15rem; }
+    .sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.9rem; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ================= BIBLIOTECA ================= */
+    .lib-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1.5rem; }
+    .search {
+      flex: 1 1 260px; background: #fff; border: 1px solid #b9cde2; border-radius: 10px;
+      padding: 0.7rem 1rem; font-size: 0.93rem; font-family: inherit; color: var(--text-main);
+    }
+    .search:focus { outline: none; border-color: var(--primary-2); box-shadow: 0 0 0 3px rgba(14,165,164,0.16); }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip {
+      background: var(--bg-soft); border: 1px solid var(--border); color: var(--text-main);
+      padding: 0.48rem 0.85rem; border-radius: 999px; font-size: 0.83rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.15s ease;
+    }
+    .chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--primary)); }
+    .chip:hover { border-color: #9dc2e0; }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chip.active .dot { background: #fff; }
+
+    .unit { margin-bottom: 1.3rem; border: 1px solid var(--border); border-radius: 16px; background: #fff; box-shadow: var(--shadow); overflow: hidden; }
+    .unit-head {
+      width: 100%; display: flex; align-items: center; gap: 1rem; text-align: left; cursor: pointer;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--c) 10%, #fff) 0%, #fff 70%);
+      border: none; border-left: 6px solid var(--c); padding: 1.05rem 1.2rem;
+    }
+    .unit-num { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 12px; background: var(--c); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; }
+    .unit-head .t { flex: 1; }
+    .unit-head .t small { display: block; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase; }
+    .unit-head .t strong { font-size: 1.04rem; color: var(--text-main); line-height: 1.3; display: block; }
+    .unit-meta { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+    .chev { font-size: 1.1rem; color: var(--text-muted); transition: transform 0.2s ease; }
+    .unit.collapsed .chev { transform: rotate(-90deg); }
+    .unit-body { padding: 1.15rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 0.9rem; }
+    .unit.collapsed .unit-body { display: none; }
+    @media (max-width: 560px) { .unit-meta { display: none; } }
+
+    .doc {
+      position: relative; border: 1px solid var(--border); border-top: 4px solid var(--c); border-radius: 12px;
+      padding: 1rem 1.05rem; display: flex; flex-direction: column; gap: 0.6rem; background: #fff;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .doc:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(15,76,129,0.1); }
+    .doc-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .wk { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; color: var(--primary); background: #e0effa; padding: 0.18rem 0.55rem; border-radius: 6px; }
+    .kind { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
+    .doc h4 { font-size: 0.96rem; line-height: 1.35; }
+    .doc p { font-size: 0.85rem; color: var(--text-muted); flex: 1; }
+    .pdf-btn {
+      align-self: flex-start; text-decoration: none; font-size: 0.84rem; font-weight: 700;
+      padding: 0.42rem 0.85rem; border-radius: 8px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; transition: all 0.15s ease;
+    }
+    .pdf-btn:hover { background: #047857; color: #fff; border-color: #047857; }
+    .doc.final { background: linear-gradient(160deg, #f5f0ff 0%, #ffffff 60%); border-color: #d9c8f5; }
+    .doc.expo { background: repeating-linear-gradient(135deg, #fafbfd 0 10px, #f3f6fa 10px 20px); border-style: dashed; border-top-style: solid; }
+    .expo-pill { align-self: flex-start; font-size: 0.8rem; font-weight: 700; padding: 0.38rem 0.75rem; border-radius: 8px; background: #fff; border: 1px solid var(--border); color: var(--text-muted); }
+    mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2px; }
+    .empty { color: var(--text-muted); padding: 1rem 0; }
+
+    /* ================= PROSPECTIVA ================= */
+    .pros-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    @media (max-width: 960px) { .pros-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .pros-grid { grid-template-columns: 1fr; } }
+    .pros {
+      position: relative; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1.4rem 1.25rem;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 0.5rem; overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pros:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .pros .idx { font-size: 2.4rem; font-weight: 800; line-height: 1; color: var(--c); opacity: 0.9; }
+    .pros h4 { font-size: 1rem; }
+    .pros p { font-size: 0.86rem; color: var(--text-muted); flex: 1; }
+    .pros a { font-weight: 700; font-size: 0.86rem; text-decoration: none; }
+    .pros a:hover { text-decoration: underline; }
+    .pros::after { content: ""; position: absolute; right: -30px; top: -30px; width: 90px; height: 90px; border-radius: 50%; background: var(--c); opacity: 0.08; }
+
+    .timeline { margin-top: 2.2rem; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+    .timeline::before { content: ""; position: absolute; top: 15px; left: 6%; right: 6%; height: 3px; background: linear-gradient(90deg, var(--u1), var(--u2), var(--u3), var(--u4)); border-radius: 3px; }
+    .tl { text-align: center; position: relative; }
+    .tl .pt { width: 32px; height: 32px; margin: 0 auto 0.5rem; border-radius: 50%; background: #fff; border: 4px solid var(--c); position: relative; z-index: 1; }
+    .tl b { display: block; font-size: 0.86rem; }
+    .tl span { font-size: 0.78rem; color: var(--text-muted); }
+    @media (max-width: 640px) { .timeline { grid-template-columns: repeat(2, 1fr); row-gap: 1.2rem; } .timeline::before { display: none; } }
+
+    /* ================= DASHBOARD ================= */
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.2rem; }
+    @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: linear-gradient(180deg, #fff 0%, #f4f9fd 100%); border: 1px solid var(--border); border-top: 4px solid var(--primary-2); border-radius: 14px; padding: 1.1rem; }
+    .kpi .lbl { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+    .kpi .num { font-size: 1.65rem; font-weight: 800; color: var(--primary); line-height: 1.25; margin-top: 0.2rem; }
+    .kpi .desc { font-size: 0.82rem; color: var(--text-muted); }
+
+    .dash-main { display: grid; grid-template-columns: 2fr 1fr; gap: 1.2rem; }
+    @media (max-width: 960px) { .dash-main { grid-template-columns: 1fr; } }
+    .dash-side { display: grid; gap: 1.2rem; align-content: start; }
+
+    .seg { display: inline-flex; flex-wrap: wrap; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; padding: 0.25rem; gap: 0.2rem; }
+    .seg button { background: transparent; border: none; padding: 0.45rem 0.85rem; border-radius: 8px; font-size: 0.84rem; font-weight: 700; color: var(--text-muted); cursor: pointer; }
+    .seg button.active { background: #fff; color: var(--primary); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+    .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.8rem; margin-bottom: 0.9rem; }
+    .chart { position: relative; width: 100%; min-height: 280px; }
+    .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .chart text { font-family: inherit; }
+    .tooltip {
+      position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(15,23,42,0.12); border-radius: 8px; padding: 0.45rem 0.65rem;
+      font-size: 0.8rem; white-space: nowrap; opacity: 0; transition: opacity 0.12s ease; z-index: 5;
+    }
+    .tooltip.show { opacity: 1; }
+    .tooltip .t-k { color: var(--text-muted); font-size: 0.74rem; }
+    .tooltip .t-v { font-weight: 800; }
+    .chart-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.6rem; }
+    .dash-foot { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; align-items: center; justify-content: space-between; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.6rem; font-size: 0.86rem; }
+    th, td { padding: 0.55rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-soft); color: var(--primary); font-weight: 700; }
+    details.data summary { cursor: pointer; font-size: 0.84rem; font-weight: 700; color: var(--primary); }
+
+    .meter-track { height: 12px; background: var(--grid); border-radius: 999px; overflow: hidden; }
+    .meter-fill { height: 100%; width: 0; border-radius: 999px; background: var(--u1); transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+    .meter-row { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.35rem; }
+    .big { font-size: 2.1rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .up-row { display: grid; grid-template-columns: 74px 1fr 40px; gap: 0.6rem; align-items: center; font-size: 0.84rem; margin-top: 0.55rem; }
+    .up-row b { text-align: right; }
+
+    /* ================= PROYECTO ================= */
+    .proj-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.2rem; }
+    @media (max-width: 960px) { .proj-grid { grid-template-columns: 1fr; } }
+    .ods { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+    .ods span { font-size: 0.76rem; font-weight: 700; padding: 0.22rem 0.6rem; border-radius: 6px; background: #e6f7f6; color: #0f766e; }
+    .prose p + p { margin-top: 0.7rem; }
+    .prose p { color: #2b3a4c; font-size: 0.95rem; }
+
+    .zones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-bottom: 1rem; }
+    @media (max-width: 640px) { .zones { grid-template-columns: repeat(2, 1fr); } }
+    .zone-btn {
+      background: #fff; border: 1px solid var(--border); border-bottom: 4px solid var(--c); border-radius: 10px; padding: 0.7rem 0.6rem;
+      cursor: pointer; text-align: left; transition: all 0.15s ease;
+    }
+    .zone-btn b { display: block; font-size: 0.86rem; color: var(--text-main); }
+    .zone-btn span { font-size: 0.76rem; color: var(--text-muted); }
+    .zone-btn:hover { transform: translateY(-2px); }
+    .zone-btn.active { background: color-mix(in srgb, var(--c) 12%, #fff); border-color: var(--c); box-shadow: 0 6px 14px rgba(15,23,42,0.08); }
+    .zone-detail { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.2rem; min-height: 150px; }
+    .zone-detail h4 { color: var(--primary); margin-bottom: 0.4rem; }
+    .zone-detail dl { display: grid; grid-template-columns: 120px 1fr; gap: 0.35rem 0.8rem; font-size: 0.88rem; }
+    .zone-detail dt { color: var(--text-muted); font-weight: 600; }
+
+    .sim { margin-top: 1.2rem; }
+    .slider-row { display: flex; align-items: center; gap: 0.9rem; margin: 0.7rem 0 1rem; }
+    input[type="range"] { flex: 1; accent-color: var(--primary); cursor: pointer; }
+    .sim-results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; }
+    @media (max-width: 760px) { .sim-results { grid-template-columns: repeat(2, 1fr); } }
+    .sim-item { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem; }
+    .sim-item .k { font-size: 0.76rem; color: var(--text-muted); }
+    .sim-item .v { font-size: 1.12rem; font-weight: 800; margin-top: 0.15rem; }
+    .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .presets button { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 0.3rem 0.65rem; font-size: 0.78rem; font-weight: 700; color: var(--primary); cursor: pointer; }
+    .presets button:hover { background: var(--bg-soft); }
+
+    .final-banner {
+      margin-top: 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+      background: linear-gradient(125deg, #0b3960 0%, #126996 60%, #0e8a88 100%); color: #fff; border-radius: 18px; padding: 1.6rem 1.8rem;
+    }
+    .final-banner h3 { font-size: 1.25rem; }
+    .final-banner p { color: #d7eef3; font-size: 0.92rem; }
+    .final-banner .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .toast { font-size: 0.84rem; color: #a7f3f0; min-height: 1.2rem; margin-top: 0.3rem; }
+
+    .accordion { margin-top: 1.2rem; }
+    .acc-item { border: 1px solid var(--border); border-radius: 12px; background: #fff; margin-bottom: 0.55rem; overflow: hidden; }
+    .acc-item summary { cursor: pointer; padding: 0.85rem 1.1rem; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .acc-item summary::-webkit-details-marker { display: none; }
+    .acc-item summary::after { content: "+"; font-size: 1.2rem; color: var(--primary); transition: transform 0.2s ease; }
+    .acc-item[open] summary::after { transform: rotate(45deg); }
+    .acc-item .acc-body { padding: 0 1.1rem 1rem; color: var(--text-muted); font-size: 0.9rem; }
+
+    /* ================= EQUIPO ================= */
+    .team-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+    @media (max-width: 960px) { .team-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+    .member { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1.4rem 1rem; text-align: center; box-shadow: var(--shadow); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .member:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .avatar { width: 64px; height: 64px; margin: 0 auto 0.75rem; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1.2rem; background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 55%, #0b3960)); }
+    .member b { display: block; font-size: 0.95rem; line-height: 1.3; }
+    .member span { font-size: 0.82rem; color: var(--text-muted); }
+    .teacher { margin-top: 1.2rem; display: flex; align-items: center; gap: 1rem; }
+    .teacher .avatar { margin: 0; width: 52px; height: 52px; font-size: 1rem; --c: var(--primary); }
+
+    .ai-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+    @media (max-width: 860px) { .ai-grid { grid-template-columns: 1fr; } }
+    .ai { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem; }
+    .ai b { color: var(--primary); }
+    .ai p { font-size: 0.86rem; color: var(--text-muted); margin-top: 0.35rem; }
+    .ai p strong { color: var(--text-main); }
+
+    /* ================= FOOTER ================= */
+    footer { background: #0b2a45; color: #c6d6e6; padding: 2.4rem 1.25rem; }
+    .foot { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; font-size: 0.88rem; }
+    .foot b { color: #fff; }
+    .foot a { color: #a7f3f0; text-decoration: none; font-weight: 700; }
+
+    .to-top {
+      position: fixed; right: 1.1rem; bottom: 1.1rem; width: 44px; height: 44px; border-radius: 12px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; font-size: 1.1rem; font-weight: 800;
+      box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.2s ease; z-index: 150;
+    }
+    .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
+<a href="#contenido" class="skip">Ir al contenido</a>
 
-<header>
-  <div class="hero-inner">
-    <div class="badge">FIEE – UNMSM · Servicios e Innovación en Telecomunicaciones (183S2268)</div>
-    <h1>AgroNexo: Modelo Híbrido de Conectividad para Pampa Grande</h1>
-    <p class="subtitle">Portafolio Digital interactivo del Observatorio de Vigilancia Tecnológica y Prospectiva (OVTT) · Grupo 8 · Chongoyape, Lambayeque · Diciembre 2026</p>
-    <div class="hero-pills">
-      <span class="hero-pill">5G FWA (3,5 GHz)</span>
-      <span class="hero-pill">Fibra GPON Selectiva</span>
-      <span class="hero-pill">Satélite LEO + Direct to Cell</span>
-      <span class="hero-pill">Nodo Edge + SDN</span>
-    </div>
+<!-- ================= NAV ================= -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a href="#inicio" class="brand" aria-label="Inicio">
+      <span class="brand-mark">G8</span>
+      <span>OVTT · AgroNexo<small>FIEE · UNMSM</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menú ☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#entregables">Entregables</a></li>
+      <li><a href="#prospectiva">Prospectiva</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#proyecto">Proyecto</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+    </ul>
   </div>
+  <div class="progress" id="progress"></div>
 </header>
 
-<div class="nav-wrap">
-  <nav id="mainNav">
-    <button type="button" class="nav-btn active" data-panel="inicio">Inicio y Equipo</button>
-    <button type="button" class="nav-btn" data-panel="semanas">Semanas OVTT (1–14)</button>
-    <button type="button" class="nav-btn" data-panel="proyecto">Arquitectura y Simulador</button>
-    <button type="button" class="nav-btn" data-panel="documentos">Informe Final (S15)</button>
-    <button type="button" class="nav-btn" data-panel="ia">Uso de IA (Human+AI)</button>
-  </nav>
-</div>
-
-<main>
-  <!-- INICIO -->
-  <section id="inicio" class="panel active">
-    <div class="card">
-      <h2>Resumen del Portafolio Digital</h2>
-      <p>Este portafolio reúne los productos de vigilancia tecnológica (norma <strong>UNE 166006</strong>), el análisis en capas causales (CLA), los escenarios prospectivos al 2030 y la evaluación de prefactibilidad de <strong>AgroNexo</strong>, un modelo híbrido de conectividad para <strong>Pampa Grande (Chongoyape, Lambayeque)</strong>.</p>
-
-      <div class="stats-grid">
-        <div class="stat">
-          <div class="num">623 Abonados</div>
-          <div class="desc">615 hogares y 8 locales públicos en menos de 12 meses</div>
-        </div>
-        <div class="stat">
-          <div class="num">85 % Cofinanciamiento</div>
-          <div class="desc">Viabilidad financiera: VAN S/ 2 319, TIR 12,5 % y payback 2,85 años</div>
-        </div>
-        <div class="stat">
-          <div class="num">−66 % CO₂e</div>
-          <div class="desc">54 toneladas de CO₂e evitadas al año frente a una red 100 % LEO</div>
-        </div>
-        <div class="stat">
-          <div class="num">15 Entregables</div>
-          <div class="desc">14 PDFs semanales + Informe Final consolidado (Semana 15)</div>
-        </div>
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <svg class="hero-net" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="#ffffff" stroke-width="1" fill="none">
+      <path d="M80 420 L260 300 L470 360 L640 220 L850 300 L1060 180"/>
+      <path d="M260 300 L330 140 L640 220"/>
+      <path d="M470 360 L560 520 L850 300"/>
+      <path d="M850 300 L980 460"/>
+    </g>
+    <g fill="#ffffff">
+      <circle cx="80" cy="420" r="5"/><circle cx="260" cy="300" r="6"/><circle cx="470" cy="360" r="5"/>
+      <circle cx="640" cy="220" r="7"/><circle cx="850" cy="300" r="6"/><circle cx="1060" cy="180" r="5"/>
+      <circle cx="330" cy="140" r="4"/><circle cx="560" cy="520" r="4"/><circle cx="980" cy="460" r="4"/>
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Portafolio académico OVTT · 2026</span>
+      <h1>Conectando Pampa Grande con <em>telecomunicaciones</em> híbridas.</h1>
+      <p class="lead">Productos de vigilancia tecnológica (UNE 166006), prospectiva al 2030 y el Capstone <strong>AgroNexo</strong>: un modelo de conectividad 5G FWA + fibra GPON + satélite LEO para educación y agricultura en Chongoyape, Lambayeque.</p>
+      <div class="cta-row">
+        <a href="#entregables" class="btn btn-light">Explorar entregables →</a>
+        <a href="#dashboard" class="btn btn-ghost">Ver dashboard</a>
       </div>
-
-      <div class="diagram-box">
-        <svg viewBox="0 0 860 190" width="100%" height="auto" role="img" aria-label="Esquema visual del modelo híbrido AgroNexo">
-          <rect x="10" y="20" width="180" height="150" rx="12" fill="#e6f2fc" stroke="#0f4c81" stroke-width="2"/>
-          <text x="100" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f4c81">Núcleos y Escuelas</text>
-          <text x="100" y="75" text-anchor="middle" font-size="11" fill="#16202a">5G FWA (420 hogares)</text>
-          <text x="100" y="95" text-anchor="middle" font-size="11" fill="#16202a">Fibra GPON (105 + 8)</text>
-          <text x="100" y="125" text-anchor="middle" font-size="10" fill="#0f766e" font-weight="bold">Menor TCO y alta velocidad</text>
-
-          <rect x="235" y="20" width="180" height="150" rx="12" fill="#e6f7f6" stroke="#0ea5a4" stroke-width="2"/>
-          <text x="325" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">Chacras Dispersas</text>
-          <text x="325" y="75" text-anchor="middle" font-size="11" fill="#16202a">Satélite LEO (90 kits)</text>
-          <text x="325" y="95" text-anchor="middle" font-size="11" fill="#16202a">Direct to Cell (Alertas)</text>
-          <text x="325" y="125" text-anchor="middle" font-size="10" fill="#0f4c81" font-weight="bold">Sin obra civil en campo</text>
-
-          <rect x="460" y="20" width="180" height="150" rx="12" fill="#fef6e7" stroke="#d97706" stroke-width="2"/>
-          <text x="550" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">Nodo Edge + SDN</text>
-          <text x="550" y="75" text-anchor="middle" font-size="11" fill="#16202a">Caché educativo local</text>
-          <text x="550" y="95" text-anchor="middle" font-size="11" fill="#16202a">Control y tráfico optimizado</text>
-          <text x="550" y="125" text-anchor="middle" font-size="10" fill="#b45309" font-weight="bold">Reduce uso de backhaul</text>
-
-          <rect x="685" y="20" width="165" height="150" rx="12" fill="#eef4fa" stroke="#0f4c81" stroke-width="2"/>
-          <text x="767" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f4c81">Red Regional</text>
-          <text x="767" y="75" text-anchor="middle" font-size="11" fill="#16202a">Fibra Lambayeque</text>
-          <text x="767" y="95" text-anchor="middle" font-size="11" fill="#16202a">Enlace 10 Gbps</text>
-          <text x="767" y="125" text-anchor="middle" font-size="10" fill="#0f766e" font-weight="bold">Articulación Pronatel</text>
-
-          <line x1="190" y1="95" x2="235" y2="95" stroke="#0f4c81" stroke-width="2.5"/>
-          <line x1="415" y1="95" x2="460" y2="95" stroke="#0ea5a4" stroke-width="2.5"/>
-          <line x1="640" y1="95" x2="685" y2="95" stroke="#d97706" stroke-width="2.5"/>
-        </svg>
-        <div class="diagram-caption">Figura ilustrativa de la integración territorial de AgroNexo en Pampa Grande, Chongoyape (Lambayeque).</div>
+      <div class="tags">
+        <span class="tag">5G FWA</span><span class="tag">GPON</span><span class="tag">LEO</span><span class="tag">Direct to Cell</span>
+        <span class="tag">Edge + SDN</span><span class="tag">Zero Trust</span><span class="tag">IoT</span><span class="tag">6G</span>
       </div>
     </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="n" data-count="15">0</div><div class="l">entregables en PDF (semanas 1–15)</div></div>
+      <div class="hero-stat"><div class="n" data-count="623">0</div><div class="l">abonados conectados en el escenario base</div></div>
+      <div class="hero-stat"><div class="n"><span data-count="85">0</span> %</div><div class="l">cofinanciamiento público para VAN positivo</div></div>
+      <div class="hero-stat"><div class="n">−<span data-count="66">0</span> %</div><div class="l">CO₂e frente a una red 100 % satelital</div></div>
+    </div>
+  </div>
+  <a href="#entregables" class="scroll-cue" aria-label="Bajar"><i></i>Desliza</a>
+</section>
 
-    <div class="card">
-      <h2>Integrantes del Grupo 8</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Apellidos y Nombres</th>
-            <th>Código</th>
-            <th>Escuela Profesional</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Bellido Araujo, Alvaro Daniel</td><td>23190302</td><td>Ingeniería de Telecomunicaciones</td></tr>
-          <tr><td>Gonzales Tutaya, Sadith Alessandra</td><td>24190278</td><td>Ingeniería de Telecomunicaciones</td></tr>
-          <tr><td>Lupinta Rebatta, Milagros Karina</td><td>24190280</td><td>Ingeniería de Telecomunicaciones</td></tr>
-          <tr><td>Salinas Zarate, Maricielo Keira</td><td>24190332</td><td>Ingeniería de Telecomunicaciones</td></tr>
-          <tr><td>Sulca Lopez, Linda Alexandra</td><td>24190262</td><td>Ingeniería de Telecomunicaciones</td></tr>
-        </tbody>
-      </table>
-      <p style="margin-top: 0.9rem; color: var(--text-muted); font-size: 0.9rem;"><strong>Docente:</strong> Mg. Jesús O. Villanueva Napurí · Facultad de Ingeniería Electrónica y Eléctrica (UNMSM)</p>
+<main id="contenido">
+  <!-- ================= 01 ENTREGABLES ================= -->
+  <section class="block" id="entregables">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker"><b>01</b> / Evidencias</div>
+          <h2 class="sec-title">Biblioteca del OVTT</h2>
+          <p class="sec-desc">Los productos semanales organizados por las 4 unidades del curso. Filtra por unidad, busca por tema y abre cada PDF en Google Drive.</p>
+        </div>
+        <button class="btn btn-secondary" id="toggleAll" type="button">Contraer todo</button>
+      </div>
+
+      <div class="lib-controls reveal">
+        <input type="search" class="search" id="search" placeholder="Buscar documento (ej. 5G, Edge, TRL, CLA, Zero Trust)…" aria-label="Buscar documento">
+        <div class="chips" id="unitChips" role="group" aria-label="Filtrar por unidad"></div>
+      </div>
+
+      <div id="library"></div>
     </div>
   </section>
 
-  <!-- SEMANAS OVTT -->
-  <section id="semanas" class="panel">
-    <div class="card">
-      <h2>Explorador de Productos OVTT (Semanas 1 a 14)</h2>
-      <p style="color: var(--text-muted); margin-bottom: 1rem;">Filtra por etapa o busca por palabra clave. Cada tarjeta enlaza directamente al <strong>PDF semanal en Google Drive</strong> y al <strong>Informe Final (Semana 15)</strong>.</p>
-
-      <div class="controls">
-        <input type="text" id="searchWeek" class="search-input" placeholder="Buscar producto o tecnología (ej. 5G, Edge, TRL, CLA)...">
-        <div class="filter-group" id="filterGroup">
-          <button type="button" class="filter-btn active" data-filter="all">Todos (14)</button>
-          <button type="button" class="filter-btn" data-filter="vigilancia">Vigilancia (S1–S7)</button>
-          <button type="button" class="filter-btn" data-filter="prospectiva">Prospectiva y TRL (S8–S12)</button>
-          <button type="button" class="filter-btn" data-filter="avances">Avances (S13–S14)</button>
+  <!-- ================= 02 PROSPECTIVA ================= -->
+  <section class="block alt" id="prospectiva">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker"><b>02</b> / Tecnologías emergentes</div>
+          <h2 class="sec-title">De la vigilancia a la prospectiva</h2>
+          <p class="sec-desc">Cuatro productos clave que conectan lo que vigilamos con las decisiones de diseño de AgroNexo.</p>
         </div>
       </div>
+      <div class="pros-grid" id="prosGrid"></div>
 
-      <div id="weeksContainer" class="week-grid"></div>
-
-      <div class="note-box">
-        <strong>Entregables vinculados:</strong> Los 14 PDFs semanales ya están integrados mediante el botón verde <strong>Abrir PDF ↗</strong>. La Semana 15 corresponde al Informe Final consolidado en la pestaña <em>Informe Final (S15)</em>.
+      <div class="timeline reveal" aria-label="Recorrido del curso por unidades">
+        <div class="tl" style="--c: var(--u1)"><div class="pt"></div><b>Unidad 1</b><span>Vigilar · S1–S4</span></div>
+        <div class="tl" style="--c: var(--u2)"><div class="pt"></div><b>Unidad 2</b><span>Analizar · S5–S8</span></div>
+        <div class="tl" style="--c: var(--u3)"><div class="pt"></div><b>Unidad 3</b><span>Anticipar · S9–S12</span></div>
+        <div class="tl" style="--c: var(--u4)"><div class="pt"></div><b>Unidad 4</b><span>Formular · S13–S16</span></div>
       </div>
     </div>
   </section>
 
-  <!-- ARQUITECTURA Y SIMULADOR -->
-  <section id="proyecto" class="panel">
-    <div class="card">
-      <h2>Arquitectura Híbrida AgroNexo por Zonas</h2>
-      <p>En el escenario base (1 500 hogares, 70 % concentrados, cobertura FWA del 80 % y adopción del 50 %), la red atiende a <strong>623 abonados</strong>:</p>
-      <table>
-        <thead>
-          <tr>
-            <th>Segmento / Zona</th>
-            <th>Tecnología</th>
-            <th>Abonados / Alcance</th>
-            <th>Rol en AgroNexo</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Sectores concentrados</td><td>5G FWA (3,5 GHz)</td><td>420 hogares (2 sitios × 3 sectores)</td><td>Acceso rápido y menor TCO (1,8 Gbps vs 1,68 Gbps hora cargada)</td></tr>
-          <tr><td>Núcleos densos e instituciones</td><td>Fibra GPON selectiva</td><td>105 hogares + 8 locales públicos</td><td>Alta capacidad para escuelas, posta, municipalidad y UGEL</td></tr>
-          <tr><td>Chacras dispersas</td><td>Satélite LEO + Direct to Cell</td><td>90 hogares + respaldo alertas</td><td>Cobertura sin obra civil y mensajería/alertas de emergencia</td></tr>
-          <tr><td>Transporte y control</td><td>Nodo Edge + SDN + Backhaul 10G</td><td>Enlace a Red Regional Lambayeque</td><td>Caché educativo local y reducción del tráfico de transporte</td></tr>
-        </tbody>
-      </table>
+  <!-- ================= 03 DASHBOARD ================= -->
+  <section class="block" id="dashboard">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker"><b>03</b> / Inteligencia tecnológica</div>
+          <h2 class="sec-title">Dashboard de indicadores AgroNexo</h2>
+          <p class="sec-desc">Escenario base: 1 500 hogares, 70 % concentrados, cobertura FWA del 80 % y adopción del 50 %. Pasa el cursor sobre los gráficos para ver los valores.</p>
+        </div>
+        <button class="btn btn-secondary" id="csvBtn" type="button">Descargar CSV ↓</button>
+      </div>
+
+      <div class="kpis reveal">
+        <div class="kpi"><div class="lbl">Abonados</div><div class="num">623</div><div class="desc">615 hogares + 8 locales públicos</div></div>
+        <div class="kpi"><div class="lbl">CAPEX total</div><div class="num">S/ 1,78 M</div><div class="desc">S/ 1 784 452 en el Año 0</div></div>
+        <div class="kpi"><div class="lbl">VAN (3 años · 12 %)</div><div class="num" style="color: var(--good)">+S/ 2 319</div><div class="desc">Con 85 % de cofinanciamiento</div></div>
+        <div class="kpi"><div class="lbl">TIR · Payback</div><div class="num">12,5 % · 2,85 a</div><div class="desc">TIR por encima de la tasa (12 %)</div></div>
+      </div>
+
+      <div class="dash-main">
+        <div class="card reveal">
+          <div class="chart-head">
+            <div>
+              <h3 id="chartTitle">Abonados por tecnología</h3>
+              <p class="sub" id="chartSub" style="margin-bottom:0">Reparto de los 623 abonados según la zona atendida</p>
+            </div>
+            <div class="seg" id="metricSeg" role="tablist" aria-label="Indicador">
+              <button type="button" class="active" data-m="abonados">Abonados</button>
+              <button type="button" data-m="van">VAN</button>
+              <button type="button" data-m="co2">CO₂e</button>
+            </div>
+          </div>
+          <div class="chart" id="mainChart"></div>
+          <p class="chart-note" id="chartNote"></p>
+          <div class="dash-foot">
+            <details class="data"><summary>Ver tabla de datos</summary><div style="overflow-x:auto"><table class="dtable" id="dataTable"></table></div></details>
+          </div>
+        </div>
+
+        <div class="dash-side">
+          <div class="card reveal">
+            <h3>Capacidad 5G FWA en hora cargada</h3>
+            <p class="sub">Demanda frente a la capacidad de 2 sitios × 3 sectores</p>
+            <div class="big" id="fwaPct">0 %</div>
+            <div class="meter-track" style="margin-top:0.6rem" role="img" aria-label="1,68 de 1,8 Gbps"><div class="meter-fill" id="fwaFill" data-w="93.3"></div></div>
+            <div class="meter-row"><span>Demanda <b>1,68 Gbps</b></span><span>Capacidad <b>1,8 Gbps</b></span></div>
+            <p class="chart-note">Tráfico total ≈ 2,8 Gbps sobre un backhaul de 10 Gbps.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Avance del portafolio</h3>
+            <p class="sub">Actividades completadas por unidad</p>
+            <div id="unitProgress"></div>
+            <p class="chart-note">16 de 16 semanas: 15 documentos + exposición final.</p>
+          </div>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="card">
-      <h2>Simulador Interactivo de Cofinanciamiento Público (CAPEX S/ 1 784 452)</h2>
-      <p style="color: var(--text-muted); font-size: 0.92rem;">Ajusta el porcentaje de cofinanciamiento público para ver el aporte privado del Año 0 y el VAN estimado a 3 años (tasa de descuento 12 %, VP flujos netos = S/ 269 987):</p>
+  <!-- ================= 04 PROYECTO ================= -->
+  <section class="block alt" id="proyecto">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker"><b>04</b> / Capstone project</div>
+          <h2 class="sec-title">AgroNexo: modelo híbrido de conectividad</h2>
+          <p class="sec-desc">Pampa Grande (Chongoyape, Lambayeque): un territorio mixto con núcleos poblados, escuelas y chacras dispersas.</p>
+        </div>
+      </div>
 
-      <div class="sim-box">
-        <label for="cofinRange"><strong>Cofinanciamiento público en CAPEX:</strong> <span id="cofinLabel" style="color: var(--primary); font-weight: 800;">85 %</span></label>
+      <div class="proj-grid">
+        <div class="card prose reveal">
+          <h3>Problema y objetivo</h3>
+          <p>Pampa Grande combina núcleos concentrados con chacras dispersas: ninguna tecnología única resulta eficiente para todo el territorio. Esto limita el acceso a educación digital, servicios públicos e información agrícola.</p>
+          <p>AgroNexo propone asignar a cada zona la tecnología con mejor costo-capacidad y articularlas con un nodo Edge + SDN conectado a la Red Regional de Lambayeque, alcanzando <strong>623 abonados en menos de 12 meses</strong>.</p>
+          <div class="ods"><span>ODS 4 · Educación</span><span>ODS 9 · Infraestructura</span><span>ODS 10 · Reducir desigualdades</span><span>ODS 13 · Acción climática</span></div>
+        </div>
+
+        <div class="card reveal">
+          <h3>Arquitectura por zonas</h3>
+          <p class="sub">Selecciona una zona para ver su tecnología y su rol</p>
+          <div class="zones" id="zones"></div>
+          <div class="zone-detail" id="zoneDetail" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="card sim reveal">
+        <div class="chart-head" style="margin-bottom:0.2rem">
+          <div>
+            <h3>Simulador de cofinanciamiento público</h3>
+            <p class="sub" style="margin-bottom:0">CAPEX S/ 1 784 452 · VP de flujos netos a 3 años = S/ 269 987 (tasa 12 %)</p>
+          </div>
+          <div class="presets">
+            <button type="button" data-v="0">0 %</button><button type="button" data-v="50">50 %</button>
+            <button type="button" data-v="85">Base 85 %</button><button type="button" data-v="100">100 %</button>
+          </div>
+        </div>
+        <label for="cofin" style="display:block;margin-top:0.8rem"><strong>Cofinanciamiento público:</strong> <span id="cofinLabel" style="color:var(--primary);font-weight:800">85 %</span></label>
         <div class="slider-row">
-          <span style="font-size: 0.85rem; color: var(--text-muted);">0 %</span>
-          <input type="range" id="cofinRange" min="0" max="100" step="1" value="85">
-          <span style="font-size: 0.85rem; color: var(--text-muted);">100 %</span>
+          <span style="font-size:0.85rem;color:var(--text-muted)">0 %</span>
+          <input type="range" id="cofin" min="0" max="100" step="1" value="85">
+          <span style="font-size:0.85rem;color:var(--text-muted)">100 %</span>
         </div>
-
         <div class="sim-results">
-          <div class="sim-item">
-            <div class="k">Aporte privado (Año 0)</div>
-            <div class="v" id="simCapexPriv">S/ 267 668</div>
-          </div>
-          <div class="sim-item">
-            <div class="k">VP flujos netos (3 años)</div>
-            <div class="v" id="simVp">S/ 269 987</div>
-          </div>
-          <div class="sim-item">
-            <div class="k">VAN estimado (3 años)</div>
-            <div class="v" id="simVan" style="color: #047857;">+S/ 2 319</div>
-          </div>
-          <div class="sim-item">
-            <div class="k">Estado frente al umbral (84,9 %)</div>
-            <div class="v" id="simStatus" style="color: #047857; font-size: 0.98rem;">Viable (≥ 84,9 %)</div>
-          </div>
+          <div class="sim-item"><div class="k">Aporte privado (Año 0)</div><div class="v" id="sPriv"></div></div>
+          <div class="sim-item"><div class="k">Aporte público (Año 0)</div><div class="v" id="sPub"></div></div>
+          <div class="sim-item"><div class="k">VAN a 3 años</div><div class="v" id="sVan"></div></div>
+          <div class="sim-item"><div class="k">Frente al umbral (84,9 %)</div><div class="v" id="sStatus" style="font-size:0.98rem"></div></div>
+        </div>
+      </div>
+
+      <div class="accordion reveal">
+        <details class="acc-item"><summary>Capítulo IV · Hallazgos del OVTT</summary><div class="acc-body">Megatendencias y señales débiles, matriz TRL y matriz de actores (MTC, OSIPTEL, Pronatel, GORE y operador de 3,5 GHz).</div></details>
+        <details class="acc-item"><summary>Capítulo V · CLA y escenarios al 2030</summary><div class="acc-body">Análisis en capas causales, 4 escenarios prospectivos y prospectiva sistémica (clima, geopolítica, ODS).</div></details>
+        <details class="acc-item"><summary>Capítulos VI y VII · Diseño y viabilidad</summary><div class="acc-body">Arquitectura por zonas, dimensionamiento (1,68 Gbps FWA / ~2,8 Gbps total), CAPEX/OPEX, VAN/TIR, sensibilidad y sostenibilidad.</div></details>
+        <details class="acc-item"><summary>Anexos A–D</summary><div class="acc-body">Catálogo OVTT (semanas 1–14), matrices detalladas, declaración Human+AI y rúbrica de autoevaluación.</div></details>
+      </div>
+
+      <div class="final-banner reveal">
+        <div>
+          <h3>Informe Final · Semana 15</h3>
+          <p>Documento consolidado del Grupo 8 con el OVTT, la prospectiva y la evaluación de AgroNexo.</p>
+          <p class="toast" id="toast" aria-live="polite"></p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-light" id="finalLink" href="#" target="_blank" rel="noopener">Abrir PDF ↗</a>
+          <button class="btn btn-ghost" id="copyBtn" type="button">Copiar enlace</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- DOCUMENTOS Y PDFs -->
-  <section id="documentos" class="panel">
-    <div class="card">
-      <h2>Informe Final (Semana 15) y Acceso a Documentos</h2>
-      <p>Enlace principal del informe final consolidado del Grupo 8:</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.1rem 0;">
-        <a class="btn-primary" href="https://docs.google.com/document/d/17SOfQoiUiIiIPqom8A04FE6SiKyHLzyV/edit?usp=sharing" target="_blank" rel="noopener">Abrir Informe Final (Semana 15) ↗</a>
-        <button type="button" class="btn-secondary" id="copyDocBtn">Copiar enlace del informe</button>
+  <!-- ================= 05 EQUIPO ================= -->
+  <section class="block" id="equipo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker"><b>05</b> / Equipo</div>
+          <h2 class="sec-title">Integrantes del Grupo 8</h2>
+          <p class="sec-desc">Servicios e Innovación en Telecomunicaciones · FIEE – UNMSM · 2026</p>
+        </div>
       </div>
-      <p id="copyMsg" style="font-size: 0.85rem; color: #047857; min-height: 1.2rem;"></p>
+      <div class="team-grid" id="team"></div>
+      <div class="card teacher reveal">
+        <div class="avatar">JV</div>
+        <div><b>Mg. Jesús O. Villanueva Napurí</b><br><span style="color:var(--text-muted);font-size:0.88rem">Docente del curso · Facultad de Ingeniería Electrónica y Eléctrica</span></div>
+      </div>
 
-      <h3 style="color: var(--primary); margin-top: 1rem; margin-bottom: 0.5rem;">Secciones clave del documento</h3>
-      <ul style="margin-left: 1.2rem; color: var(--text-muted);">
-        <li><strong>Capítulo IV:</strong> Hallazgos del OVTT, megatendencias/señales débiles, matriz TRL y matriz de actores.</li>
-        <li><strong>Capítulo V:</strong> Análisis en capas causales (CLA), 4 escenarios al 2030 y prospectiva sistémica (clima, geopolítica, ODS).</li>
-        <li><strong>Capítulos VI y VII:</strong> Arquitectura por zonas, dimensionamiento (1,68 Gbps FWA / ~2,8 Gbps total), CAPEX/OPEX, VAN/TIR y sostenibilidad.</li>
-        <li><strong>Anexos A–D:</strong> Catálogo OVTT (Semanas 1–14), matrices detalladas, declaración Human+AI y rúbrica de autoevaluación.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- DECLARACION IA -->
-  <section id="ia" class="panel">
-    <div class="card">
-      <h2>Declaración de Uso de Inteligencia Artificial (Human+AI)</h2>
-      <p style="color: var(--text-muted); margin-bottom: 1rem;">Las herramientas de IA se emplearon como apoyo metodológico, con validación humana de fuentes, fórmulas y resultados por parte del equipo.</p>
-      <table>
-        <thead>
-          <tr>
-            <th>Herramienta</th>
-            <th>Rol en el proyecto</th>
-            <th>Validación del equipo</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Claude (Anthropic)</strong></td><td>Estructuración, redacción, cálculos y scripts Python</td><td>Revisión de fórmulas, flujos y fuentes originales</td></tr>
-          <tr><td><strong>Gemini (Google)</strong></td><td>Búsqueda, contraste normativo y formateo de tablas</td><td>Verificación con INEI, OSIPTEL, MTC y Pronatel</td></tr>
-          <tr><td><strong>NotebookLM (Google)</strong></td><td>Esquemas conceptuales, infografías y recursos visuales</td><td>Revisión técnica y estética de etiquetas y datos</td></tr>
-        </tbody>
-      </table>
+      <div class="card reveal" style="margin-top:1.2rem">
+        <h3>Uso de inteligencia artificial (Human+AI)</h3>
+        <p class="sub">Las herramientas de IA se usaron como apoyo metodológico; el equipo validó fuentes, fórmulas y resultados.</p>
+        <div class="ai-grid">
+          <div class="ai"><b>Claude (Anthropic)</b><p>Estructuración, redacción, cálculos y scripts Python.</p><p><strong>Validación:</strong> revisión de fórmulas, flujos y fuentes originales.</p></div>
+          <div class="ai"><b>Gemini (Google)</b><p>Búsqueda, contraste normativo y formato de tablas.</p><p><strong>Validación:</strong> contraste con INEI, OSIPTEL, MTC y Pronatel.</p></div>
+          <div class="ai"><b>NotebookLM (Google)</b><p>Esquemas conceptuales, infografías y recursos visuales.</p><p><strong>Validación:</strong> revisión técnica de etiquetas y datos.</p></div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
-  Portafolio Digital OVTT · Grupo 8 · FIEE – UNMSM · Diciembre 2026
+  <div class="foot">
+    <div><b>OVTT · Grupo 8</b> — AgroNexo<br>FIEE — Universidad Nacional Mayor de San Marcos · 2026</div>
+    <a href="#inicio">Volver arriba ↑</a>
+  </div>
 </footer>
+<button class="to-top" id="toTop" aria-label="Volver arriba">↑</button>
 
 <script>
-  const DOC_URL = "https://docs.google.com/document/d/17SOfQoiUiIiIPqom8A04FE6SiKyHLzyV/edit?usp=sharing";
+  /* ================= DATOS ================= */
+  const FINAL_PDF = "https://drive.google.com/file/d/1COotkk3BvgSRJUyEA02SmL_sZVv558zJ/view?usp=drive_link";
   const CAPEX_TOTAL = 1784452;
   const VP_FLUJOS = 269987;
 
-  const OVTT_ITEMS = [
-    { sem: 1, cat: "vigilancia", title: "Vigilancia tecnológica, inteligencia competitiva e innovación", aporte: "Marco conceptual del ciclo de vigilancia (UNE 166006).", pdfUrl: "https://drive.google.com/file/d/1HUB3yU-CmCTH7NghyW_AjXSm4UZ2LKRe/view?usp=drive_link" },
-    { sem: 2, cat: "vigilancia", title: "Plan de vigilancia: IA en la gestión de redes", aporte: "Dominio de vigilancia y base para AIOps y detección de fallas.", pdfUrl: "https://drive.google.com/file/d/1Lh67G-ThkBqCDa6g5L-o84S2fKSla2qn/view?usp=drive_link" },
-    { sem: 3, cat: "vigilancia", title: "Boletín N.° 1: Arquitectura Zero Trust", aporte: "Seguridad desde el diseño en la red y nodo edge.", pdfUrl: "https://drive.google.com/file/d/1AIQ3GmkwMq0uAEp9zLhPDKLsUGo4cy1C/view?usp=drive_link" },
-    { sem: 4, cat: "vigilancia", title: "Ecosistema peruano para Zero Trust (Matriz de actores)", aporte: "Identificación de MTC, OSIPTEL, Pronatel, GORE y operador 3,5 GHz.", pdfUrl: "https://drive.google.com/file/d/1KDbyn--aNBj7l7IB5dW5WKc-ohQd7_7K/view?usp=drive_link" },
-    { sem: 5, cat: "vigilancia", title: "Ficha técnica comparativa 4G / 5G", aporte: "Límites reales de espectro, descarga/latencia y backhaul de fibra.", pdfUrl: "https://drive.google.com/file/d/1G2R1ePNRa99GZhnwZ_UT4tfqi8TZ0HqY/view?usp=drive_link" },
-    { sem: 6, cat: "vigilancia", title: "Banda ancha y alerta tecnológica Wi-Fi 7", aporte: "Rol de FTTH, FWA y satélite en la conectividad fija.", pdfUrl: "https://drive.google.com/file/d/1blr7xndweQPX98-SrV9aiyMI_C19O9s8/view?usp=drive_link" },
-    { sem: 7, cat: "vigilancia", title: "Mapa de estándares, TCO a 5 años y Alerta Direct to Cell", aporte: "Matriz ponderada, TCO, huella CO₂e y sandbox D2C (alerta ÁMBAR).", pdfUrl: "https://drive.google.com/file/d/1r6RFeM7KVMpHJeTYHt68fd2-xDX6fGvA/view?usp=drive_link" },
-    { sem: 8, cat: "prospectiva", title: "Caso práctico de conectividad rural", aporte: "Justificación de solución híbrida en territorio mixto.", pdfUrl: "https://drive.google.com/file/d/1pg5aIRKSawlLw3IRbWsneYS2v-oFXJzn/view?usp=drive_link" },
-    { sem: 9, cat: "prospectiva", title: "Roadmap Cloud/Edge 2026–2030", aporte: "Nodo edge regional con caché educativo y SDN.", pdfUrl: "https://drive.google.com/file/d/18VqyEQy3Ykp-N2VlnYpMGK6XoAcgHske/view?usp=drive_link" },
-    { sem: 10, cat: "prospectiva", title: "Boletín N.° 2: Realidad Aumentada / Virtual (RA/RV)", aporte: "Piloto futuro de asistencia remota en planta externa de fibra.", pdfUrl: "https://drive.google.com/file/d/1BISoOOWHTDLSNsqJTzWd4ZaEZPQx2SCs/view?usp=drive_link" },
-    { sem: 11, cat: "prospectiva", title: "Matriz TRL de IoT e IA (ISO 16290)", aporte: "Monitoreo IoT con MQTT y ruta hacia IA predictiva.", pdfUrl: "https://drive.google.com/file/d/1E-xKQKiSbb7_usFhLiPMp6kJAXWvT8bP/view?usp=drive_link" },
-    { sem: 12, cat: "prospectiva", title: "Dashboard de tendencias 6G (IMT-2030)", aporte: "Prioridad de Edge/Cloud e IA nativa para el contexto peruano.", pdfUrl: "https://drive.google.com/file/d/1NjNGKJ4uRKSiinRt9-sa7K087aX3ditw/view?usp=drive_link" },
-    { sem: 13, cat: "avances", title: "Avance 1: Planteamiento del problema, CLA y oportunidad", aporte: "Pregunta de diseño, 4 capas causales y metáfora de la acequia.", pdfUrl: "https://drive.google.com/file/d/1AafYwIdnL_g3Et922ggdlBuz55DnwiYG/view?usp=drive_link" },
-    { sem: 14, cat: "avances", title: "Avance 2: Diseño de la solución y evaluación de viabilidad", aporte: "Dimensionamiento, CAPEX/OPEX, VAN, TIR y sensibilidad.", pdfUrl: "https://drive.google.com/file/d/1pvbMBXKmR125x8PTgd3O20SQMAd9_-_-/view?usp=drive_link" }
+  const UNITS = [
+    { id: 1, short: "Vigilancia",  title: "Fundamentos de Vigilancia Tecnológica y Operación del OVTT",        weeks: [1, 4],   color: "#1d6fb8" },
+    { id: 2, short: "Sistemas",    title: "Análisis de Sistemas y Servicios de Telecomunicaciones Actuales",    weeks: [5, 8],   color: "#0ea5a4" },
+    { id: 3, short: "Prospectiva", title: "Prospectiva de Tecnologías Emergentes en Telecomunicaciones",        weeks: [9, 12],  color: "#d97706" },
+    { id: 4, short: "Capstone",    title: "Formulación de Proyectos de Innovación (Capstone Project)",          weeks: [13, 16], color: "#9b6bd6" }
   ];
 
-  let currentFilter = "all";
+  const DOCS = [
+    { sem: 1,  kind: "Informe",   title: "Vigilancia tecnológica, inteligencia competitiva e innovación", aporte: "Marco conceptual del ciclo de vigilancia (UNE 166006).", url: "https://drive.google.com/file/d/1HUB3yU-CmCTH7NghyW_AjXSm4UZ2LKRe/view?usp=drive_link" },
+    { sem: 2,  kind: "Plan",      title: "Plan de vigilancia: IA en la gestión de redes", aporte: "Dominio de vigilancia y base para AIOps y detección de fallas.", url: "https://drive.google.com/file/d/1Lh67G-ThkBqCDa6g5L-o84S2fKSla2qn/view?usp=drive_link" },
+    { sem: 3,  kind: "Boletín",   title: "Boletín N.° 1: Arquitectura Zero Trust", aporte: "Seguridad desde el diseño en la red y el nodo edge.", url: "https://drive.google.com/file/d/1AIQ3GmkwMq0uAEp9zLhPDKLsUGo4cy1C/view?usp=drive_link" },
+    { sem: 4,  kind: "Matriz",    title: "Ecosistema peruano para Zero Trust (matriz de actores)", aporte: "MTC, OSIPTEL, Pronatel, GORE y operador de 3,5 GHz.", url: "https://drive.google.com/file/d/1KDbyn--aNBj7l7IB5dW5WKc-ohQd7_7K/view?usp=drive_link" },
+    { sem: 5,  kind: "Ficha",     title: "Ficha técnica comparativa 4G / 5G", aporte: "Límites reales de espectro, descarga/latencia y backhaul de fibra.", url: "https://drive.google.com/file/d/1G2R1ePNRa99GZhnwZ_UT4tfqi8TZ0HqY/view?usp=drive_link" },
+    { sem: 6,  kind: "Alerta",    title: "Banda ancha y alerta tecnológica Wi-Fi 7", aporte: "Rol de FTTH, FWA y satélite en la conectividad fija.", url: "https://drive.google.com/file/d/1blr7xndweQPX98-SrV9aiyMI_C19O9s8/view?usp=drive_link" },
+    { sem: 7,  kind: "Mapa",      title: "Mapa de estándares, TCO a 5 años y alerta Direct to Cell", aporte: "Matriz ponderada, TCO, huella CO₂e y sandbox D2C (alerta ÁMBAR).", url: "https://drive.google.com/file/d/1r6RFeM7KVMpHJeTYHt68fd2-xDX6fGvA/view?usp=drive_link" },
+    { sem: 8,  kind: "Caso",      title: "Caso práctico de conectividad rural", aporte: "Justificación de una solución híbrida en territorio mixto.", url: "https://drive.google.com/file/d/1pg5aIRKSawlLw3IRbWsneYS2v-oFXJzn/view?usp=drive_link" },
+    { sem: 9,  kind: "Roadmap",   title: "Roadmap Cloud/Edge 2026–2030", aporte: "Nodo edge regional con caché educativo y SDN.", url: "https://drive.google.com/file/d/18VqyEQy3Ykp-N2VlnYpMGK6XoAcgHske/view?usp=drive_link" },
+    { sem: 10, kind: "Boletín",   title: "Boletín N.° 2: Realidad Aumentada / Virtual (RA/RV)", aporte: "Piloto futuro de asistencia remota en planta externa de fibra.", url: "https://drive.google.com/file/d/1BISoOOWHTDLSNsqJTzWd4ZaEZPQx2SCs/view?usp=drive_link" },
+    { sem: 11, kind: "Matriz",    title: "Matriz TRL de IoT e IA (ISO 16290)", aporte: "Monitoreo IoT con MQTT y ruta hacia IA predictiva.", url: "https://drive.google.com/file/d/1E-xKQKiSbb7_usFhLiPMp6kJAXWvT8bP/view?usp=drive_link" },
+    { sem: 12, kind: "Dashboard", title: "Dashboard de tendencias 6G (IMT-2030)", aporte: "Prioridad de Edge/Cloud e IA nativa para el contexto peruano.", url: "https://drive.google.com/file/d/1NjNGKJ4uRKSiinRt9-sa7K087aX3ditw/view?usp=drive_link" },
+    { sem: 13, kind: "Avance 1",  title: "Planteamiento del problema, CLA y oportunidad", aporte: "Pregunta de diseño, 4 capas causales y metáfora de la acequia.", url: "https://drive.google.com/file/d/1AafYwIdnL_g3Et922ggdlBuz55DnwiYG/view?usp=drive_link" },
+    { sem: 14, kind: "Avance 2",  title: "Diseño de la solución y evaluación de viabilidad", aporte: "Dimensionamiento, CAPEX/OPEX, VAN, TIR y sensibilidad.", url: "https://drive.google.com/file/d/1pvbMBXKmR125x8PTgd3O20SQMAd9_-_-/view?usp=drive_link" },
+    { sem: 15, kind: "Informe final", title: "Informe Final consolidado AgroNexo", aporte: "OVTT, prospectiva al 2030, diseño por zonas y viabilidad del Capstone.", url: FINAL_PDF, final: true },
+    { sem: 16, kind: "Exposición", title: "Exposición final del Capstone Project", aporte: "Sustentación oral del proyecto AgroNexo ante el docente y el aula.", expo: true }
+  ];
 
-  document.querySelectorAll("#mainNav .nav-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const panelId = btn.getAttribute("data-panel");
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll("#mainNav .nav-btn").forEach(b => b.classList.remove("active"));
-      const target = document.getElementById(panelId);
-      if (target) target.classList.add("active");
-      btn.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  });
+  const PROS = [
+    { sem: 7,  color: "#1d6fb8", title: "Direct to Cell",      desc: "Alerta ÁMBAR: respaldo satelital para mensajería y alertas en chacras.", cta: "Ver alerta" },
+    { sem: 9,  color: "#0ea5a4", title: "Cloud / Edge",        desc: "Roadmap 2026–2030 del nodo edge con caché educativo y SDN.",             cta: "Ver roadmap" },
+    { sem: 11, color: "#d97706", title: "Madurez IoT e IA",     desc: "Matriz TRL (ISO 16290): de MQTT a IA predictiva en la red.",              cta: "Ver matriz TRL" },
+    { sem: 12, color: "#9b6bd6", title: "Tendencias 6G",       desc: "IMT-2030: Edge/Cloud e IA nativa como prioridades para el Perú.",          cta: "Ver dashboard 6G" }
+  ];
 
-  document.querySelectorAll("#filterGroup .filter-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      currentFilter = btn.getAttribute("data-filter");
-      document.querySelectorAll("#filterGroup .filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderWeeks();
-    });
-  });
+  const ABONADOS = [
+    { k: "5G FWA (3,5 GHz)",     v: 420, color: "#1d6fb8" },
+    { k: "Fibra GPON (hogares)", v: 105, color: "#0ea5a4" },
+    { k: "Satélite LEO",         v: 90,  color: "#d97706" },
+    { k: "Fibra GPON (locales)", v: 8,   color: "#9b6bd6" }
+  ];
+  const CO2_EVITADO = 54, CO2_REDUC = 0.66;
+  const CO2_LEO = CO2_EVITADO / CO2_REDUC, CO2_HIB = CO2_LEO - CO2_EVITADO;
 
-  document.getElementById("searchWeek").addEventListener("input", renderWeeks);
-  document.getElementById("cofinRange").addEventListener("input", updateSim);
+  const ZONES = [
+    { name: "Concentrados", tech: "5G FWA (3,5 GHz)", reach: "420 hogares (2 sitios × 3 sectores)", role: "Acceso rápido con menor TCO: 1,8 Gbps de capacidad frente a 1,68 Gbps en hora cargada.", color: "#1d6fb8" },
+    { name: "Núcleos e instituciones", tech: "Fibra GPON selectiva", reach: "105 hogares + 8 locales públicos", role: "Alta capacidad para escuelas, posta, municipalidad y UGEL.", color: "#0ea5a4" },
+    { name: "Chacras dispersas", tech: "Satélite LEO + Direct to Cell", reach: "90 hogares + respaldo de alertas", role: "Cobertura sin obra civil y mensajería/alertas de emergencia.", color: "#d97706" },
+    { name: "Transporte", tech: "Nodo Edge + SDN + backhaul 10G", reach: "Enlace a la Red Regional Lambayeque", role: "Caché educativo local y menor tráfico de transporte; articulación con Pronatel.", color: "#9b6bd6" }
+  ];
 
-  document.getElementById("copyDocBtn").addEventListener("click", () => {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(DOC_URL).catch(() => {});
-    }
-    document.getElementById("copyMsg").textContent = "Enlace copiado: " + DOC_URL;
-  });
+  const TEAM = [
+    "Alvaro Daniel Bellido Araujo",
+    "Sadith Alessandra Gonzales Tutaya",
+    "Milagros Karina Lupinta Rebatta",
+    "Maricielo Keira Salinas Zarate",
+    "Linda Alexandra Sulca Lopez"
+  ];
 
-  function renderWeeks() {
-    const q = (document.getElementById("searchWeek").value || "").toLowerCase().trim();
-    const container = document.getElementById("weeksContainer");
-    const filtered = OVTT_ITEMS.filter(item => {
-      const matchCat = currentFilter === "all" || item.cat === currentFilter;
-      const matchText = !q || item.title.toLowerCase().includes(q) || item.aporte.toLowerCase().includes(q) || ("semana " + item.sem).includes(q);
-      return matchCat && matchText;
-    });
+  /* ================= UTILIDADES ================= */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const nf = (n, d = 0) => {
+    const [ent, dec] = Math.abs(n).toFixed(d).split(".");
+    return (n < 0 ? "−" : "") + ent.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (dec ? "," + dec : "");
+  };
+  const sol = n => (n < 0 ? "−" : "+") + "S/ " + nf(Math.abs(Math.round(n)));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const unitOf = sem => UNITS.find(u => sem >= u.weeks[0] && sem <= u.weeks[1]);
+  const docBySem = sem => DOCS.find(d => d.sem === sem);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (filtered.length === 0) {
-      container.innerHTML = `<p style="color: var(--text-muted);">No se encontraron productos que coincidan con "${q}".</p>`;
-      return;
-    }
-
-    container.innerHTML = filtered.map(item => `
-      <div class="week-card">
-        <div>
-          <div class="week-top">
-            <span class="week-badge">Semana ${item.sem}</span>
-            <span class="phase-tag">${item.cat.toUpperCase()}</span>
-          </div>
-          <div class="week-title" style="margin-top: 0.55rem;">${item.title}</div>
-          <div class="week-aporte" style="margin-top: 0.35rem;">${item.aporte}</div>
-        </div>
-        <div class="week-actions">
-          <a class="mini-link pdf-ready" href="${item.pdfUrl}" target="_blank" rel="noopener">Abrir PDF ↗</a>
-          <a class="mini-link" href="${DOC_URL}" target="_blank" rel="noopener">Informe S15 ↗</a>
-        </div>
-      </div>
-    `).join("");
+  function el(tag, attrs = {}, parent) {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function makeTip(box) {
+    const t = document.createElement("div"); t.className = "tooltip"; box.appendChild(t);
+    return {
+      show(html, evt) {
+        const r = box.getBoundingClientRect(); const x = evt.clientX - r.left, y = evt.clientY - r.top;
+        t.innerHTML = html; t.classList.add("show");
+        let left = x + 12; if (left + t.offsetWidth > box.clientWidth) left = x - t.offsetWidth - 12;
+        t.style.left = Math.max(0, left) + "px"; t.style.top = Math.max(0, y - t.offsetHeight - 8) + "px";
+      },
+      hide() { t.classList.remove("show"); }
+    };
   }
 
-  function formatSol(n) {
-    const sign = n < 0 ? "−" : "+";
-    return sign + "S/ " + Math.abs(Math.round(n)).toLocaleString("es-PE");
+  /* ================= NAV ================= */
+  const topbar = $("#topbar"), progress = $("#progress"), toTop = $("#toTop");
+  const navLinks = $$("#navLinks a");
+  const sections = navLinks.map(a => document.getElementById(a.getAttribute("href").slice(1)));
+  function onScroll() {
+    const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    topbar.classList.toggle("scrolled", y > 40);
+    progress.style.width = (h > 0 ? y / h * 100 : 0) + "%";
+    toTop.classList.toggle("show", y > 600);
+    let cur = sections[0];
+    sections.forEach(s => { if (s && s.getBoundingClientRect().top <= innerHeight * 0.35) cur = s; });
+    navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur.id));
   }
+  addEventListener("scroll", onScroll, { passive: true });
+  toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+  const menuBtn = $("#menuBtn"), navUl = $("#navLinks");
+  menuBtn.addEventListener("click", () => {
+    const open = navUl.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+  });
+  navLinks.forEach(a => a.addEventListener("click", () => { navUl.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }));
+
+  /* ================= REVEAL + CONTADORES ================= */
+  function countUp(elm) {
+    const target = Number(elm.dataset.count);
+    if (reduceMotion) { elm.textContent = nf(target); return; }
+    const t0 = performance.now(), dur = 1300;
+    (function step(t) {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      elm.textContent = nf(Math.round(target * e));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in");
+      $$("[data-count]", en.target).forEach(countUp);
+      $$(".meter-fill[data-w]", en.target).forEach(m => m.style.width = m.dataset.w + "%");
+      if (en.target.querySelector("#fwaPct")) animatePct();
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.15 });
+  function observeAll() { $$(".reveal:not(.in), .hero-stats").forEach(e => io.observe(e)); }
+
+  function animatePct() {
+    const target = 1.68 / 1.8 * 100, elx = $("#fwaPct");
+    if (reduceMotion) { elx.textContent = nf(target) + " %"; return; }
+    const t0 = performance.now();
+    (function step(t) { const p = Math.min(1, (t - t0) / 1100); elx.textContent = nf(target * (1 - Math.pow(1 - p, 3))) + " %"; if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+
+  /* ================= BIBLIOTECA ================= */
+  let unitFilter = "all";
+  const collapsed = new Set();
+
+  $("#unitChips").innerHTML =
+    `<button type="button" class="chip active" data-u="all">Todas las unidades</button>` +
+    UNITS.map(u => `<button type="button" class="chip" data-u="${u.id}" style="--c:${u.color}"><span class="dot"></span>U${u.id} · ${u.short}</button>`).join("");
+  $$("#unitChips .chip").forEach(c => c.addEventListener("click", () => {
+    unitFilter = c.dataset.u;
+    $$("#unitChips .chip").forEach(x => x.classList.toggle("active", x === c));
+    renderLibrary();
+  }));
+  $("#search").addEventListener("input", renderLibrary);
+
+  function hl(text, q) {
+    if (!q) return esc(text);
+    const i = norm(text).indexOf(q);
+    if (i < 0) return esc(text);
+    return esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + q.length)) + "</mark>" + esc(text.slice(i + q.length));
+  }
+
+  function docCard(d, q, u) {
+    const cls = d.final ? "doc final" : d.expo ? "doc expo" : "doc";
+    const action = d.expo
+      ? `<span class="expo-pill">🎤 Presentación oral · sin documento</span>`
+      : `<a class="pdf-btn" href="${esc(d.url)}" target="_blank" rel="noopener">Abrir PDF ↗</a>`;
+    return `<article class="${cls}" style="--c:${u.color}">
+      <div class="doc-top"><span class="wk">SEMANA ${String(d.sem).padStart(2, "0")}</span><span class="kind">${esc(d.kind)}</span></div>
+      <h4>${hl(d.title, q)}</h4>
+      <p>${hl(d.aporte, q)}</p>
+      ${action}
+    </article>`;
+  }
+
+  function renderLibrary() {
+    const q = norm($("#search").value).trim();
+    let html = "", total = 0;
+    UNITS.forEach(u => {
+      if (unitFilter !== "all" && String(u.id) !== unitFilter) return;
+      const items = DOCS.filter(d => unitOf(d.sem) === u && (!q ||
+        norm(d.title).includes(q) || norm(d.aporte).includes(q) || norm(d.kind).includes(q) || ("semana " + d.sem) === q || ("s" + d.sem) === q));
+      if (!items.length) return;
+      total += items.length;
+      const nPdf = items.filter(d => !d.expo).length;
+      const isCol = collapsed.has(u.id) && !q;
+      html += `<div class="unit ${isCol ? "collapsed" : ""}" style="--c:${u.color}" data-unit="${u.id}">
+        <button type="button" class="unit-head" aria-expanded="${!isCol}">
+          <span class="unit-num">${u.id}</span>
+          <span class="t"><small>Unidad ${u.id} · Semanas ${u.weeks[0]}–${u.weeks[1]}</small><strong>${esc(u.title)}</strong></span>
+          <span class="unit-meta">${nPdf} PDF${nPdf !== 1 ? "s" : ""}</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="unit-body">${items.map(d => docCard(d, q, u)).join("")}</div>
+      </div>`;
+    });
+    $("#library").innerHTML = total ? html : `<p class="empty">No se encontraron documentos para “${esc($("#search").value)}”.</p>`;
+    $$("#library .unit-head").forEach(h => h.addEventListener("click", () => {
+      const box = h.parentElement, id = Number(box.dataset.unit);
+      const col = box.classList.toggle("collapsed");
+      col ? collapsed.add(id) : collapsed.delete(id);
+      h.setAttribute("aria-expanded", !col);
+      syncToggleAll();
+    }));
+    syncToggleAll();
+  }
+  function syncToggleAll() { $("#toggleAll").textContent = collapsed.size === UNITS.length ? "Expandir todo" : "Contraer todo"; }
+  $("#toggleAll").addEventListener("click", () => {
+    if (collapsed.size === UNITS.length) collapsed.clear(); else UNITS.forEach(u => collapsed.add(u.id));
+    renderLibrary();
+  });
+
+  /* ================= PROSPECTIVA ================= */
+  $("#prosGrid").innerHTML = PROS.map((p, i) => `
+    <article class="pros reveal" style="--c:${p.color}; transition-delay:${i * 80}ms">
+      <span class="idx">${String(i + 1).padStart(2, "0")}</span>
+      <h4>${esc(p.title)}</h4>
+      <p>${esc(p.desc)}</p>
+      <span class="kind">Semana ${p.sem} · Unidad ${unitOf(p.sem).id}</span>
+      <a href="${esc(docBySem(p.sem).url)}" target="_blank" rel="noopener">${esc(p.cta)} ↗</a>
+    </article>`).join("");
+
+  /* ================= DASHBOARD ================= */
+  const METRICS = {
+    abonados: { title: "Abonados por tecnología", sub: "Reparto de los 623 abonados según la zona atendida", note: "Escenario base del Avance 2 (Semana 14).", draw: drawAbonados,
+      table: () => [["Tecnología", "Abonados", "%"], ...ABONADOS.map(d => [d.k, d.v, nf(d.v / 623 * 100, 1)]), ["Total", 623, "100"]] },
+    van: { title: "Sensibilidad del VAN al cofinanciamiento", sub: "VAN a 3 años (tasa 12 %) según el % del CAPEX cubierto con fondos públicos", note: "Umbral de viabilidad ≈ 84,9 %. Mueve el cursor sobre la línea para ver cada punto.", draw: drawVan,
+      table: () => [["Cofinanciamiento", "Aporte privado (S/)", "VAN (S/)"], ...[70, 75, 80, 84.9, 85, 90, 95, 100].map(c => [nf(c, c % 1 ? 1 : 0) + " %", nf(CAPEX_TOTAL * (1 - c / 100)), sol(VP_FLUJOS - CAPEX_TOTAL * (1 - c / 100))])] },
+    co2: { title: "Emisiones anuales de CO₂e", sub: "AgroNexo híbrido frente a una red 100 % satelital LEO", note: "Valores derivados del informe: 54 t evitadas al año equivalen a −66 % respecto a la red 100 % LEO.", draw: drawCo2,
+      table: () => [["Escenario", "t CO₂e/año"], ["Red 100 % LEO", nf(CO2_LEO, 1)], ["AgroNexo híbrido", nf(CO2_HIB, 1)], ["Evitado", nf(CO2_EVITADO)]] }
+  };
+  let metric = "abonados";
+  $$("#metricSeg button").forEach(b => b.addEventListener("click", () => {
+    metric = b.dataset.m;
+    $$("#metricSeg button").forEach(x => x.classList.toggle("active", x === b));
+    renderMain();
+  }));
+  function renderMain() {
+    const m = METRICS[metric];
+    $("#chartTitle").textContent = m.title; $("#chartSub").textContent = m.sub; $("#chartNote").textContent = m.note;
+    const box = $("#mainChart"); box.innerHTML = ""; m.draw(box);
+    const rows = m.table();
+    $("#dataTable").innerHTML = `<thead><tr>${rows[0].map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  }
+
+  function animBar(node, attr, from, to) {
+    if (reduceMotion) { node.setAttribute(attr, to); return; }
+    const t0 = performance.now();
+    (function step(t) { const p = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - p, 3); node.setAttribute(attr, from + (to - from) * e); if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+
+  function drawAbonados(box) {
+    const W = 640, rowH = 58, padL = 170, padR = 70, H = ABONADOS.length * rowH + 10;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Abonados por tecnología" }, box);
+    const tip = makeTip(box), max = 420, sx = v => v / max * (W - padL - padR);
+    ABONADOS.forEach((d, i) => {
+      const y = i * rowH + 14, bh = 28, w = Math.max(4, sx(d.v));
+      el("text", { x: padL - 12, y: y + bh / 2 + 5, "text-anchor": "end", "font-size": 14, fill: "#16202a" }, svg).textContent = d.k;
+      el("rect", { x: padL, y, width: W - padL - padR, height: bh, rx: 4, fill: "#f3f7fc" }, svg);
+      const bar = el("rect", { x: padL, y, width: 0, height: bh, rx: 4, fill: d.color }, svg);
+      animBar(bar, "width", 0, w);
+      el("text", { x: padL + w + 10, y: y + bh / 2 + 5, "font-size": 14, "font-weight": 800, fill: "#16202a" }, svg).textContent = d.v;
+      const hit = el("rect", { x: 0, y: y - 10, width: W, height: rowH - 2, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", e => tip.show(`<div class="t-k">${esc(d.k)}</div><div class="t-v">${d.v} abonados · ${nf(d.v / 623 * 100, 1)} %</div>`, e));
+      hit.addEventListener("mouseleave", tip.hide);
+    });
+  }
+
+  function drawCo2(box) {
+    const W = 640, H = 300, padL = 50, padB = 40, padT = 36;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Emisiones CO2e" }, box);
+    const tip = makeTip(box), plotH = H - padB - padT, sy = v => padT + plotH - v / 100 * plotH;
+    [0, 25, 50, 75, 100].forEach(t => {
+      el("line", { x1: padL, x2: W - 10, y1: sy(t), y2: sy(t), stroke: t ? "#e8eef5" : "#b9cde2" }, svg);
+      el("text", { x: padL - 8, y: sy(t) + 4, "text-anchor": "end", "font-size": 12, fill: "#52637a" }, svg).textContent = t;
+    });
+    el("text", { x: 6, y: 14, "font-size": 12, fill: "#52637a" }, svg).textContent = "t CO₂e/año";
+    const data = [{ k: "Red 100 % LEO", v: CO2_LEO, c: "#9aa9bb" }, { k: "AgroNexo híbrido", v: CO2_HIB, c: "#0ea5a4" }];
+    const bw = 130, gap = (W - padL - 10 - 2 * bw) / 3;
+    data.forEach((d, i) => {
+      const x = padL + gap + i * (bw + gap);
+      const bar = el("rect", { x, y: sy(0), width: bw, height: 0, rx: 4, fill: d.c }, svg);
+      if (reduceMotion) { bar.setAttribute("y", sy(d.v)); bar.setAttribute("height", sy(0) - sy(d.v)); }
+      else { const t0 = performance.now(); (function st(t) { const p = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - p, 3), v = d.v * e; bar.setAttribute("y", sy(v)); bar.setAttribute("height", sy(0) - sy(v)); if (p < 1) requestAnimationFrame(st); })(t0); }
+      el("text", { x: x + bw / 2, y: sy(d.v) - 10, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "#16202a" }, svg).textContent = "≈ " + nf(d.v, 1) + " t";
+      el("text", { x: x + bw / 2, y: H - padB + 22, "text-anchor": "middle", "font-size": 13, fill: "#16202a" }, svg).textContent = d.k;
+      const hit = el("rect", { x: x - 10, y: padT, width: bw + 20, height: plotH, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", e => tip.show(`<div class="t-k">${d.k}</div><div class="t-v">≈ ${nf(d.v, 1)} t CO₂e/año</div>${i ? `<div class="t-k">−54 t (−66 %) frente a LEO</div>` : ""}`, e));
+      hit.addEventListener("mouseleave", tip.hide);
+    });
+    // etiqueta de reducción
+    const xb = padL + 2 * gap + bw - 8;
+    el("text", { x: xb + 8 + bw / 2, y: sy(CO2_HIB) - 38, "text-anchor": "middle", "font-size": 14, "font-weight": 800, fill: "#047857" }, svg).textContent = "−54 t (−66 %)";
+  }
+
+  function drawVan(box) {
+    const W = 640, H = 300, padL = 70, padR = 14, padT = 20, padB = 44;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "VAN según cofinanciamiento" }, box);
+    const tip = makeTip(box);
+    const pts = []; for (let c = 70; c <= 100; c++) pts.push({ c, v: VP_FLUJOS - CAPEX_TOTAL * (1 - c / 100) });
+    const yMin = -300000, yMax = 300000;
+    const sx = c => padL + (c - 70) / 30 * (W - padL - padR), sy = v => padT + (yMax - v) / (yMax - yMin) * (H - padT - padB);
+    for (let t = yMin; t <= yMax; t += 100000) {
+      el("line", { x1: padL, x2: W - padR, y1: sy(t), y2: sy(t), stroke: t ? "#e8eef5" : "#52637a", "stroke-dasharray": t ? "" : "4 3" }, svg);
+      el("text", { x: padL - 8, y: sy(t) + 4, "text-anchor": "end", "font-size": 11, fill: "#52637a" }, svg).textContent = t ? (t > 0 ? "+" : "−") + nf(Math.abs(t / 1000)) + " mil" : "0";
+    }
+    for (let c = 70; c <= 100; c += 5) el("text", { x: sx(c), y: H - padB + 20, "text-anchor": "middle", "font-size": 11, fill: "#52637a" }, svg).textContent = c + " %";
+    el("text", { x: (padL + W - padR) / 2, y: H - 4, "text-anchor": "middle", "font-size": 11, fill: "#52637a" }, svg).textContent = "Cofinanciamiento público del CAPEX";
+    const thr = 100 * (1 - VP_FLUJOS / CAPEX_TOTAL);
+    el("rect", { x: sx(thr), y: padT, width: sx(100) - sx(thr), height: H - padT - padB, fill: "#047857", opacity: 0.07 }, svg);
+    el("line", { x1: sx(thr), x2: sx(thr), y1: padT, y2: H - padB, stroke: "#047857", "stroke-dasharray": "3 3" }, svg);
+    el("text", { x: sx(thr) + 6, y: padT + 14, "font-size": 11, "font-weight": 700, fill: "#047857" }, svg).textContent = "✔ Zona viable (≥ " + nf(thr, 1) + " %)";
+    const line = el("path", { d: pts.map((p, i) => (i ? "L" : "M") + sx(p.c).toFixed(1) + "," + sy(p.v).toFixed(1)).join(" "), fill: "none", stroke: "#1d6fb8", "stroke-width": 2.2, "stroke-linejoin": "round" }, svg);
+    if (!reduceMotion) { const L = line.getTotalLength(); line.style.strokeDasharray = L; line.style.strokeDashoffset = L; line.getBoundingClientRect(); line.style.transition = "stroke-dashoffset 0.9s ease"; line.style.strokeDashoffset = 0; }
+    const base = pts.find(p => p.c === 85);
+    el("circle", { cx: sx(85), cy: sy(base.v), r: 5, fill: "#1d6fb8", stroke: "#fff", "stroke-width": 2 }, svg);
+    el("text", { x: sx(85) - 8, y: sy(base.v) - 12, "text-anchor": "end", "font-size": 12, "font-weight": 700, fill: "#16202a" }, svg).textContent = "Base 85 %: +S/ 2 319";
+    const cross = el("line", { y1: padT, y2: H - padB, stroke: "#52637a", opacity: 0 }, svg);
+    const dot = el("circle", { r: 5, fill: "#1d6fb8", stroke: "#fff", "stroke-width": 2, opacity: 0 }, svg);
+    const hit = el("rect", { x: padL, y: padT, width: W - padL - padR, height: H - padT - padB, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", e => {
+      const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+      const c = Math.min(100, Math.max(70, Math.round(70 + (loc.x - padL) / (W - padL - padR) * 30)));
+      const p = pts.find(q => q.c === c), ok = p.v >= 0;
+      cross.setAttribute("x1", sx(c)); cross.setAttribute("x2", sx(c)); cross.setAttribute("opacity", 0.45);
+      dot.setAttribute("cx", sx(c)); dot.setAttribute("cy", sy(p.v)); dot.setAttribute("opacity", 1);
+      tip.show(`<div class="t-k">Cofinanciamiento ${c} %</div><div class="t-v" style="color:${ok ? "#047857" : "#be123c"}">${ok ? "✔" : "✖"} VAN ${sol(p.v)}</div><div class="t-k">Aporte privado: S/ ${nf(Math.round(CAPEX_TOTAL * (1 - c / 100)))}</div>`, e);
+    });
+    hit.addEventListener("mouseleave", () => { tip.hide(); cross.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); });
+  }
+
+  $("#unitProgress").innerHTML = UNITS.map(u => {
+    const n = u.weeks[1] - u.weeks[0] + 1;
+    return `<div class="up-row"><span>Unidad ${u.id}</span><div class="meter-track"><div class="meter-fill" data-w="100" style="background:${u.color}"></div></div><b>${n}/${n}</b></div>`;
+  }).join("");
+
+  $("#csvBtn").addEventListener("click", () => {
+    const lines = [
+      "seccion,indicador,valor,unidad",
+      ...ABONADOS.map(d => `abonados,"${d.k}",${d.v},abonados`),
+      `financiero,CAPEX total,${CAPEX_TOTAL},S/`,
+      `financiero,VP flujos netos 3 años,${VP_FLUJOS},S/`,
+      `financiero,VAN 3 años (85 %),2319,S/`,
+      `financiero,TIR,12.5,%`,
+      `financiero,Payback,2.85,años`,
+      `capacidad,Demanda FWA hora cargada,1.68,Gbps`,
+      `capacidad,Capacidad FWA,1.8,Gbps`,
+      `capacidad,Tráfico total,2.8,Gbps`,
+      `sostenibilidad,CO2e evitado,54,t/año`,
+      `sostenibilidad,Reducción vs 100 % LEO,66,%`,
+      ...[70, 75, 80, 85, 90, 95, 100].map(c => `sensibilidad,VAN con ${c} % cofinanciamiento,${Math.round(VP_FLUJOS - CAPEX_TOTAL * (1 - c / 100))},S/`)
+    ];
+    const blob = new Blob(["﻿" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "agronexo_indicadores.csv";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  /* ================= PROYECTO ================= */
+  $("#zones").innerHTML = ZONES.map((z, i) => `<button type="button" class="zone-btn ${i ? "" : "active"}" data-i="${i}" style="--c:${z.color}"><b>${esc(z.name)}</b><span>${esc(z.tech)}</span></button>`).join("");
+  function showZone(i) {
+    const z = ZONES[i];
+    $$("#zones .zone-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.i) === i));
+    $("#zoneDetail").innerHTML = `<h4>${esc(z.name)}</h4><dl><dt>Tecnología</dt><dd>${esc(z.tech)}</dd><dt>Alcance</dt><dd>${esc(z.reach)}</dd><dt>Rol</dt><dd>${esc(z.role)}</dd></dl>`;
+  }
+  $$("#zones .zone-btn").forEach(b => b.addEventListener("click", () => showZone(Number(b.dataset.i))));
+  showZone(0);
 
   function updateSim() {
-    const cofin = Number(document.getElementById("cofinRange").value);
-    document.getElementById("cofinLabel").textContent = cofin + " %";
-    const privCapex = CAPEX_TOTAL * (1 - cofin / 100);
-    const van = -privCapex + VP_FLUJOS;
-
-    document.getElementById("simCapexPriv").textContent = "S/ " + Math.round(privCapex).toLocaleString("es-PE");
-    const vanEl = document.getElementById("simVan");
-    vanEl.textContent = formatSol(van);
-    vanEl.style.color = van >= 0 ? "#047857" : "#be123c";
-
-    const stEl = document.getElementById("simStatus");
-    if (van >= 0) {
-      stEl.textContent = "VAN positivo (Viable)";
-      stEl.style.color = "#047857";
-    } else {
-      stEl.textContent = "Debajo del umbral (~84,9 %)";
-      stEl.style.color = "#be123c";
-    }
+    const c = Number($("#cofin").value);
+    $("#cofinLabel").textContent = c + " %";
+    const priv = CAPEX_TOTAL * (1 - c / 100), van = VP_FLUJOS - priv, ok = van >= 0;
+    $("#sPriv").textContent = "S/ " + nf(Math.round(priv));
+    $("#sPub").textContent = "S/ " + nf(Math.round(CAPEX_TOTAL - priv));
+    $("#sVan").textContent = sol(van); $("#sVan").style.color = ok ? "var(--good)" : "var(--bad)";
+    $("#sStatus").textContent = ok ? "✔ Viable" : "✖ No viable"; $("#sStatus").style.color = ok ? "var(--good)" : "var(--bad)";
   }
+  $("#cofin").addEventListener("input", updateSim);
+  $$(".presets button").forEach(b => b.addEventListener("click", () => { $("#cofin").value = b.dataset.v; updateSim(); }));
 
-  renderWeeks();
+  $("#finalLink").href = FINAL_PDF;
+  $("#copyBtn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(FINAL_PDF); $("#toast").textContent = "✔ Enlace copiado al portapapeles."; }
+    catch (e) { $("#toast").textContent = "Copia manualmente: " + FINAL_PDF; }
+  });
+
+  /* ================= EQUIPO ================= */
+  const AV = ["#1d6fb8", "#0ea5a4", "#d97706", "#9b6bd6", "#0f4c81"];
+  $("#team").innerHTML = TEAM.map((n, i) => {
+    const p = n.split(" "), ini = p[0][0] + p[p.length - 2][0];
+    return `<div class="member reveal" style="--c:${AV[i]}; transition-delay:${i * 70}ms"><div class="avatar">${ini}</div><b>${esc(n)}</b><span>Integrante</span></div>`;
+  }).join("");
+
+  /* ================= INICIO ================= */
+  renderLibrary();
+  renderMain();
   updateSim();
+  observeAll();
+  onScroll();
 </script>
 </body>
 </html>
